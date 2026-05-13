@@ -1,0 +1,24 @@
+# GCP service account key
+gcp-key.json
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+terraform.tfvars
+tmp/
+
+# Ansible vault secrets (encrypted file is OK, but exclude just in case)
+playbooks/vaults/secrets.yml
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+venv/
+.venv/
+
+# OS files
+.DS_Store

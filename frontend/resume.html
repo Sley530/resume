@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paul-Wesley Jeanty (Wesley) — Resume</title>
+    <meta name="description" content="Professional resume for Paul-Wesley Jeanty - IT Support Specialist" />
+
+    <!-- Pico.css (minimal, nice defaults) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/print.css" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Paul-Wesley Jeanty",
+        "jobTitle": "IT Support Specialist",
+        "email": "mailto:jpwesley530@gmail.com",
+        "url": "https://your-portfolio-or-linkedin.example.com/",
+        "sameAs": [
+          "https://www.linkedin.com/in/sley530/",
+          "https://github.com/sley530"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Colorado Springs",
+          "addressRegion": "CO",
+          "addressCountry": "US"
+        }
+      }
+    </script>
+
+    <!-- PDF generation library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  </head>
+  <body>
+    <!-- Back to Home link -->
+    <nav class="resume-nav no-print">
+      <a href="index.html" class="back-home">← Back to Home</a>
+      <a href="blog.html" class="back-home">Blog</a>
+    </nav>
+
+    <main class="container" id="resume">
+      <header class="resume-header">
+        <div class="header-content">
+          <img
+            src="https://camo.githubusercontent.com/b7a66d2f4bd857eb18d68cfd08eea630a6dfa294e27311e86b4ef6f1628a7908/68747470733a2f2f6d65646961332e67697068792e636f6d2f6d656469612f7167515567674143335066763638377150432f67697068792e676966"
+            alt="Coding animation"
+            class="header-gif no-print"
+          />
+          <div>
+            <h1>Paul-Wesley Jeanty (Wesley)</h1>
+            <p class="subtitle">IT Engineer</p>
+          </div>
+        </div>
+        <button class="contrast outline no-print download-btn" onclick="downloadPDF(); incrementDownloadCount();" title="Download as PDF">
+          <span class="download-icon">⬇️</span>
+          Download PDF
+          <span class="download-badge"><span id="download-counter">0</span></span>
+        </button>
+      </header>
+
+      <!-- Contact info - inline under header -->
+      <div class="contact-bar">
+        <a href="mailto:jpwesley530@gmail.com">jpwesley530@gmail.com</a>
+        <span class="divider">|</span>
+        <a href="tel:+17192438240">(719) 243-8240</a>
+        <span class="divider">|</span>
+        <span>Colorado Springs, CO</span>
+        <span class="divider">|</span>
+        <a href="https://www.linkedin.com/in/sley530/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <span class="divider">|</span>
+        <a href="https://github.com/sley530" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+
+      <section aria-labelledby="summary-title" class="summary">
+        <h2 id="summary-title">Professional Summary</h2>
+        <p>
+          Results-driven IT Engineer with 4+ years of experience delivering exceptional technical support across cloud administration, network troubleshooting, and help desk operations. Proven track record of reducing system downtime and enhancing operational efficiency through innovative IT solutions. Skilled in Microsoft 365 administration, endpoint management, and cross-platform support. Committed to compliance, security, and seamless user experiences.
+        </p>
+      </section>
+
+      <div class="resume-grid">
+        <!-- Main column: Experience & Projects -->
+        <section aria-labelledby="experience-title" class="main-col">
+          <h2 id="experience-title">Experience</h2>
+
+          <article class="item">
+            <header class="item-header">
+              <h3>Ecole Secours d'en Haut · IT Support Technician</h3>
+              <div class="meta">
+                <span>Aquin, Haiti</span>
+                <span class="dot">•</span>
+                <time datetime="2022-05">May 2022</time>
+                –
+                <time datetime="2024-06">Jun 2024</time>
+              </div>
+            </header>
+            <ul>
+              <li>Resolved technical issues for users, enhancing system efficiency and user satisfaction.</li>
+              <li>Managed software installations and updates.</li>
+              <li>Extended network infrastructure to enhance connectivity.</li>
+              <li>Collaborated with team to develop IT solutions, achieving measurable improvements in workflow.</li>
+            </ul>
+            <p class="keywords">Technical Support · Software Implementation · Network Expansion · IT Solutions</p>
+          </article>
+
+          <article class="item">
+            <header class="item-header">
+              <h3>Institution Chretienne La Semence · Network and Help Desk Technician</h3>
+              <div class="meta">
+                <span>Aquin, Haiti</span>
+                <span class="dot">•</span>
+                <time datetime="2023-04">Apr 2023</time>
+                –
+                <time datetime="2024-06">Jun 2024</time>
+              </div>
+            </header>
+            <ul>
+              <li>Provided technical support, resolving 95% of issues on first contact, improving user satisfaction.</li>
+              <li>Implemented software installation and updates, maintaining high levels of user satisfaction.</li>
+              <li>Provided training sessions, improving staff tech proficiency and reducing support requests.</li>
+              <li>Managed hardware inventory, ensuring timely replacements and upgrades, minimizing disruptions.</li>
+              <li>Mounted and installed access points to ensure optimal wireless coverage.</li>
+              <li>Configured and managed network switches and routers for efficient network performance.</li>
+            </ul>
+            <p class="keywords">Technical Support · Ticket Management · Network Configuration · Hardware Management</p>
+          </article>
+
+          <article class="item">
+            <header class="item-header">
+              <h3>Rocky Mountain Calvary · IT Network and Help Desk Support (Volunteer)</h3>
+              <div class="meta">
+                <span>Colorado Springs, CO</span>
+                <span class="dot">•</span>
+                <time datetime="2024-08">Aug 2024</time>
+                –
+                <time datetime="2026-02">Present</time>
+              </div>
+            </header>
+            <ul>
+              <li>Analyzed network traffic using Wireshark to identify and resolve connectivity issues.</li>
+              <li>Installed and maintained network cabling to ensure reliable and efficient data transmission.</li>
+              <li>Configured network switches to optimize performance and security.</li>
+              <li>Assisted users in improving their experience by providing technical support and guidance.</li>
+            </ul>
+            <p class="keywords">Network Troubleshooting · Wireshark · Switch Configuration · Cabling · User Support</p>
+          </article>
+
+          <article class="item">
+            <header class="item-header">
+              <h3>eMi Engineering Ministries International · Cloud Admin & Support Specialist</h3>
+              <div class="meta">
+                <span>Colorado Springs, CO</span>
+                <span class="dot">•</span>
+                <time datetime="2024-10">Oct 2024</time>
+                –
+                <time datetime="2025-11">Nov 2025</time>
+              </div>
+            </header>
+            <ul>
+              <li>Provided in-person and remote end-user support, resolving technical issues efficiently.</li>
+              <li>Managed and configured Microsoft Intune for device management and endpoint security.</li>
+              <li>Administered Exchange and Office 365 for email and productivity services.</li>
+              <li>Managed Entra ID for identity, security, compliance, and user management.</li>
+              <li>Developed scripts to automate administrative tasks and improve operational efficiency.</li>
+            </ul>
+            <p class="keywords">Microsoft Intune · Exchange · Office 365 · Entra ID · Device Management · Scripting</p>
+          </article>
+
+          <article class="item">
+            <header class="item-header">
+              <h3>Gloo360 · IT Support (Contractor)</h3>
+              <div class="meta">
+                <span>Boulder, CO</span>
+                <span class="dot">•</span>
+                <time datetime="2025-11">Nov 2025</time>
+                –
+                <time datetime="2026-02">Present</time>
+              </div>
+            </header>
+            <ul>
+              <li>Providing in-person and remote end-user support, resolving technical issues efficiently through Freshservice and Atera.</li>
+              <li>Managing eMi Microsoft Intune for device management and endpoint security.</li>
+              <li>Administering eMi Exchange and Office 365 for email and productivity services.</li>
+              <li>Managing eMi Entra ID for identity, security, compliance, and user management.</li>
+              <li>Creating KB for POCs and Documenting eMi cloud administrative operations to improve operational efficiency.</li>
+            </ul>
+            <p class="keywords">Microsoft Intune · Exchange · Office 365 · Entra ID · Device Management · Scripting</p>
+          </article>
+        </section>
+
+        <!-- Sidebar: Skills & Education -->
+        <aside class="sidebar" aria-labelledby="skills-title">
+          <section>
+            <h2 id="skills-title">Technical Skills</h2>
+            <article class="item">
+              <ul class="skills">
+                <li><strong>Cloud Platforms:</strong> AWS, Azure, GCP</li>
+                <li><strong>Microsoft 365:</strong> Intune, Entra ID, Exchange, Defender XDR, Purview, Teams</li>
+                <li><strong>Languages:</strong> PowerShell, Bash, Python, C#, Java, JavaScript, HTML/CSS</li>
+                <li><strong>Networking:</strong> Wireshark, Switch Config, Cabling</li>
+                <li><strong>Systems:</strong> Windows, macOS, Linux</li>
+                <li><strong>Mobile Support:</strong> Android, iOS</li>
+                <li><strong>Directory Services:</strong> Active Directory, Entra ID</li>
+                <li><strong>ITSM:</strong> Ticketing Systems, Help Desk, MDM</li>
+                <li><strong>Security:</strong> Endpoint Protection, Compliance</li>
+                <li><strong>Office Software:</strong> Microsoft Office 365, Google Workspace</li>
+                <li><strong>AI:</strong> Prompt Engineering, AI Tools Integration, Automation</li>
+              </ul>
+            </article>
+          </section>
+
+          <section aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <div class="edu item">
+              <h4>University of the People</h4>
+              <div class="meta">Pasadena, CA</div>
+              <div style="margin-top: 0.5rem;">
+                <strong>B.S. in Computer Science</strong>
+                <span class="meta"> • Nov 2024</span>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="certs-title">
+            <h2 id="certs-title">Certifications</h2>
+            <article class="item">
+              <ul class="certs-list">
+                <li class="cert-complete"><a href="./Certs/Data%20Science%20Certificate.pdf" target="_blank">Data Science</a></li>
+                <li class="cert-complete"><a href="./Certs/Ethical%20Hacker.pdf" target="_blank">Ethical Hacker</a></li>
+                <li class="cert-complete"><a href="./Certs/Intro%20Cybersecurity.pdf" target="_blank">Intro to Cybersecurity</a></li>
+                <li class="cert-progress">AWS Certified Cloud Practitioner</li>
+                <li class="cert-progress">Microsoft Azure Fundamentals (AZ-900)</li>
+                <li class="cert-progress">Google Cloud Digital Leader</li>
+              </ul>
+            </article>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="no-print small center" id="last-update"></footer>
+    </main>
+
+    <!-- External JavaScript -->
+    <script src="./js/main.js"></script>
+    <script src="./js/counters.js"></script>
+  </body>
+  </html>

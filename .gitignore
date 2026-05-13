@@ -1,0 +1,52 @@
+# Dependencies
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build outputs
+build/
+dist/
+*.log
+
+# GCP (legacy - no longer needed)
+gcp/.terraform/
+gcp/.terraform.lock.hcl
+gcp/terraform.tfstate*
+gcp/gcp-key.json
+gcp/playbooks/vaults/secrets.yml
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Database
+*.db
+*.db-journal
+/data/
+
+# Backups
+*_backup.*
+*.backup
+*.bak
+
+# Temp files
+tmp/
+*.tmp
+.tmp/

@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Backend API - Flask app for visitor counter and interactions
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: resume-api
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+      PORT: 5000
+      DB_PATH: /data/resume.db
+    volumes:
+      # Persist database across container restarts
+      - resume_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  # Frontend - Simple HTTP server for static files
+  frontend:
+    image: nginx:1.25-alpine
+    container_name: resume-frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  resume_data:
+    driver: local
