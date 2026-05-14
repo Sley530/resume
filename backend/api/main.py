@@ -238,15 +238,18 @@ def health_check():
     """Health check endpoint"""
     return jsonify({"status": "healthy", "timestamp": datetime.utcnow().isoformat()})
 
+
+# Initialize database when the app module is imported.
+# This is required for Gunicorn, which does not run the __main__ block.
+os.makedirs(os.path.dirname(DB_PATH) or '.', exist_ok=True)
+init_db()
+
 # --------------------------------------------------
 # Application startup
 # --------------------------------------------------
 if __name__ == '__main__':
     # Create directories if needed
-    os.makedirs(os.path.dirname(DB_PATH) or '.', exist_ok=True)
-
-    # Initialize database
-    init_db()
+    # Database is already initialized at import time
 
     # Run Flask app
     port = int(os.getenv('PORT', 5000))

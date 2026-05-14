@@ -43,13 +43,13 @@ This guide explains how to deploy your Cloud Resume Challenge project on a Synol
 
 ```bash
 # From your local machine
-scp -r /path/to/resume admin@192.168.1.100:/volume1/docker/resume
+scp -r /path/to/resume admin@192.168.1.100:/volume2/docker/resume
 ```
 
 **Option B: Using Synology File Station**
 
 1. Open **File Station** in DSM
-2. Navigate to `/volume1/docker/`
+2. Navigate to `/volume2/docker/`
 3. Create a new folder: `resume`
 4. Upload your project files (drag & drop)
 
@@ -64,7 +64,7 @@ ssh admin@192.168.1.100
 Navigate to the project directory and start the containers:
 
 ```bash
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 
 # Build images and start containers
 docker-compose up -d
@@ -211,7 +211,7 @@ docker-compose up -d
 After making code changes:
 
 ```bash
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 
 # Rebuild images
 docker-compose down
@@ -235,17 +235,17 @@ mkdir -p ~/resume_backups
 docker-compose exec -T backend cp /data/resume.db /data/resume_$(date +%Y%m%d).db
 
 # Copy all files
-cp -r /volume1/docker/resume ~/resume_backups/resume_$(date +%Y%m%d)/
+cp -r /volume2/docker/resume ~/resume_backups/resume_$(date +%Y%m%d)/
 ```
 
 ### Restore from Backup
 
 ```bash
 # Copy backup files
-cp ~/resume_backups/resume_YYYYMMDD/* /volume1/docker/resume/
+cp ~/resume_backups/resume_YYYYMMDD/* /volume2/docker/resume/
 
 # Restart containers
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 docker-compose down
 docker-compose up -d
 ```
@@ -264,7 +264,7 @@ docker-compose logs frontend
 docker ps -a  # Check what's using ports 80, 443, 5000
 
 # 2. Permission issues
-sudo chown -R admin:administrators /volume1/docker/resume
+sudo chown -R admin:administrators /volume2/docker/resume
 
 # 3. Disk space
 df -h  # Check available space
@@ -335,7 +335,7 @@ docker stats resume-api resume-frontend
 docker inspect resume-api
 
 # Check disk usage
-du -sh /volume1/docker/resume
+du -sh /volume2/docker/resume
 docker volume ls -vf name=resume_data
 ```
 
@@ -352,7 +352,7 @@ docker-compose logs --tail=100 backend | grep -i error
 ## Uninstalling
 
 ```bash
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 
 # Stop and remove all containers
 docker-compose down
@@ -364,7 +364,7 @@ docker-compose down --images all
 docker-compose down -v
 
 # Clean up
-rm -rf /volume1/docker/resume
+rm -rf /volume2/docker/resume
 ```
 
 ## Advanced: Auto-restart on Synology Reboot

@@ -113,7 +113,7 @@ docker run -d \
 See the root-level `docker-compose.yml` to run both frontend and backend together.
 
 ```bash
-cd /path/to/project
+cd /volume2/docker/resume
 docker-compose up -d backend
 ```
 
@@ -242,7 +242,7 @@ See [SYNOLOGY_DEPLOYMENT.md](../SYNOLOGY_DEPLOYMENT.md) for full setup instructi
 
 Quick start:
 ```bash
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 docker-compose up -d backend
 ```
 

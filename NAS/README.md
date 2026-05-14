@@ -6,15 +6,11 @@ This directory contains configuration and documentation for deploying your resum
 
 ```
 NAS/
-├── README.md                  # This file (overview)
-├── SYNOLOGY_QUICK_START.md    # Quick setup guide
-├── CLOUDFLARE_SETUP.md        # Free Cloudflare DNS, HTTPS, CDN
-├── bin/
-│   └── deploy                # Legacy GCP deployment (deprecated)
-├── playbooks/                # Legacy Ansible playbooks (archived)
-├── main.tf                   # Legacy Terraform (archived reference)
-├── .gitignore               # Git ignore patterns
-└── .terraform/              # Terraform state (legacy)
+├── README.md                        # This file (overview)
+├── SYNOLOGY_QUICK_START.md          # Quick 10-minute setup
+├── CONTAINER_MANAGER_SETUP.md       # Web GUI setup (no command line)
+├── CLOUDFLARE_SETUP.md              # Free DNS, HTTPS, CDN
+└── .gitignore                       # Git ignore patterns
 ```
 
 ## Quick Start
@@ -30,11 +26,11 @@ NAS/
 
 ```bash
 # 1. Copy project to Synology
-scp -r ../ admin@192.168.1.100:/volume1/docker/resume
+scp -r ../ admin@192.168.1.100:/volume2/docker/resume
 
 # 2. SSH and start services
 ssh admin@192.168.1.100
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 docker-compose up -d
 
 # 3. Visit your resume
@@ -54,29 +50,42 @@ docker-compose up -d
 
 ## Setup Documentation
 
-### 1. Quick Start (Fastest Way)
+### Choose Your Deployment Method
+
+#### 1️⃣ Web GUI (No Command Line - Easiest!)
+See **[CONTAINER_MANAGER_SETUP.md](CONTAINER_MANAGER_SETUP.md)** for:
+- Step-by-step web interface walkthrough
+- Screenshots and exact clicks in Container Manager
+- Create containers via web GUI
+- Perfect if you prefer clicking buttons over terminal commands
+- **Best for**: Beginners, visual learners
+
+#### 2️⃣ Command Line (Advanced - Fastest!)
 See **[SYNOLOGY_QUICK_START.md](SYNOLOGY_QUICK_START.md)** for:
-- Enable Docker on Synology (5 minutes)
-- Enable SSH access
-- Copy files and start containers
-- Access your site
+- SSH and Docker Compose setup
+- One-command deployment
+- Perfect for automation
+- **Best for**: Developers, automated deployments
 
-### 2. For Complete Synology Deployment
+#### 3️⃣ Complete Documentation
 See main project **[SYNOLOGY_DEPLOYMENT.md](../SYNOLOGY_DEPLOYMENT.md)** for:
-- Complete Docker setup on Synology
+- Comprehensive Docker setup on Synology
 - SSL/HTTPS with Let's Encrypt
-- Database backup strategies
+- Database backup & restore strategies
 - Troubleshooting guide
-- Container management
+- Container lifecycle management
+- Performance optimization
 
-### 3. For Cloudflare Configuration
+#### 4️⃣ Global CDN & HTTPS (Free!)
 See **[CLOUDFLARE_SETUP.md](CLOUDFLARE_SETUP.md)** for:
-- Free DNS with dynamic IP support
-- Free HTTPS/SSL (no Let's Encrypt needed)
-- Global CDN for fast performance
-- DDoS protection
-- Page Rules for caching
-- Email forwarding
+- Free DNS with dynamic IP support (for changing home IPs)
+- Free HTTPS/SSL via Cloudflare (no Let's Encrypt setup)
+- Global CDN caching your content worldwide
+- Built-in DDoS protection
+- Page Rules for caching control
+- Email forwarding and more
+
+**Pick one to start**: Most users choose the **Web GUI** (easiest) or **Command Line** (fastest).
 
 ## Recommended Setup
 
@@ -178,7 +187,7 @@ docker exec resume-api cp /data/resume.db /data/resume_backup.db
 docker cp resume-api:/data/resume_backup.db ~/resume_backup.db
 
 # Backup everything
-tar -czf ~/resume_backup_$(date +%Y%m%d).tar.gz -C /volume1/docker resume
+tar -czf ~/resume_backup_$(date +%Y%m%d).tar.gz -C /volume2/docker resume
 ```
 
 ### Update Your Resume
@@ -209,7 +218,7 @@ docker-compose logs -f frontend
 docker stats
 
 # Check disk usage
-du -sh /volume1/docker/resume
+du -sh /volume2/docker/resume
 ```
 
 ## Cloudflare vs Let's Encrypt

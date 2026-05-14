@@ -105,13 +105,13 @@ Previously hosted on Google Cloud Platform (GCP), this project demonstrates clou
 
 ```bash
 # 1. Copy project to Synology
-scp -r . admin@192.168.1.100:/volume1/docker/resume
+scp -r . admin@192.168.1.100:/volume2/docker/resume
 
 # 2. SSH into Synology
 ssh admin@192.168.1.100
 
 # 3. Navigate and deploy
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 docker-compose up -d
 
 # 4. Visit your resume

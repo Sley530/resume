@@ -53,7 +53,7 @@ Use Cloudflare's API to update your DNS record automatically:
 
 ```bash
 #!/bin/bash
-# Save as: /volume1/scripts/cloudflare-ddns.sh
+# Save as: /volume2/scripts/cloudflare-ddns.sh
 
 # Cloudflare API details
 CF_API_TOKEN="your-api-token-here"
@@ -76,11 +76,11 @@ echo "Updated ${CF_DOMAIN} to ${PUBLIC_IP} at $(date)"
 3. **Make executable and add to crontab**:
 
 ```bash
-chmod +x /volume1/scripts/cloudflare-ddns.sh
+chmod +x /volume2/scripts/cloudflare-ddns.sh
 
 # Edit crontab: crontab -e
 # Run every 5 minutes:
-*/5 * * * * /volume1/scripts/cloudflare-ddns.sh >> /var/log/cloudflare-ddns.log 2>&1
+*/5 * * * * /volume2/scripts/cloudflare-ddns.sh >> /var/log/cloudflare-ddns.log 2>&1
 ```
 
 ## Step 2: Add Domain to Cloudflare
@@ -99,6 +99,21 @@ chmod +x /volume1/scripts/cloudflare-ddns.sh
 ## Step 3: Configure DNS Records in Cloudflare
 
 Once nameservers are updated, configure your DNS:
+
+### For `wesleyjeantyresume.com`
+
+Use these records as your starting point:
+
+| Type | Name | Content | TTL | Proxy |
+|------|------|---------|-----|-------|
+| A | @ | your public IP address | 120 | Proxied |
+| A | www | your public IP address | 120 | Proxied |
+
+If your home IP changes, replace `your public IP address` with a DDNS hostname such as `yourname.synology.me`.
+
+Important: do not point Cloudflare to a private LAN address like `192.168.x.x` or `10.x.x.x`. Cloudflare must reach an Internet-routable address, or a DDNS name that resolves to one.
+
+Also note: DNS records do not include a port number. If your site is only exposed on `8080`, you will need either a Synology reverse proxy or Cloudflare Tunnel so requests for `wesleyjeantyresume.com` on `80/443` reach the container.
 
 ### For Home Internet (Dynamic IP)
 
@@ -347,6 +362,230 @@ nslookup yourdomain.com 1.1.1.1
 | Cloudflare | **FREE** |
 | Synology NAS | One-time hardware cost |
 | **Total** | **Starting at $10-15/year** |
+
+---
+
+## Quick Setup for wesleyjeantyresume.com
+
+This section walks through the exact steps for your domain.
+
+### Prerequisites Checklist
+
+- ✅ **Cloudflare account** - Already created
+- ✅ **Domain** - `wesleyjeantyresume.com` already registered
+- ✅ **Docker containers** running on Synology at `/volume2/docker/resume/`
+- ✅ **Synology IP** - Know your NAS IP (e.g., `192.168.1.100`)
+
+### Step-by-Step for Your Domain
+
+#### 1. Update Domain Nameservers
+
+1. Log in to your domain registrar (GoDaddy, Namecheap, etc.)
+2. Find **DNS Settings** or **Nameservers**
+3. Replace current nameservers with Cloudflare's:
+   - `ns1.cloudflare.com`
+   - `ns2.cloudflare.com`
+4. Save changes
+5. **Wait 15 minutes to 24 hours** for propagation
+
+#### 2. Add Domain to Cloudflare
+
+1. Visit https://dash.cloudflare.com
+2. Click **Add a Site**
+3. Enter: `wesleyjeantyresume.com`
+4. Select **Free Plan**
+5. Click **Continue**
+6. Cloudflare scans for DNS records
+7. You'll see the nameserver update confirmation
+
+#### 3. Configure DNS Records in Cloudflare
+
+In Cloudflare Dashboard → **DNS**:
+
+**Create these records:**
+
+| Type | Name | Content | TTL | Proxy |
+|------|------|---------|-----|-------|
+| A | @ | 192.168.1.100 | 120 | Proxied 🟠 |
+| A | www | 192.168.1.100 | 120 | Proxied 🟠 |
+| CNAME | cdn | wesleyjeantyresume.com | Auto | Proxied 🟠 |
+
+**If using DDNS** (for dynamic IP):
+- Replace `192.168.1.100` with your Synology DDNS hostname
+- Example: `mynas.synology.me`
+
+**To add records:**
+1. Click **+ Add record**
+2. Select **Type** (A or CNAME)
+3. Enter **Name** (@ for root, www for www subdomain)
+4. Enter **Content** (your IP or DDNS hostname)
+5. Set **TTL** to 120 (updates faster)
+6. Toggle **Proxied** (orange cloud) ON
+7. Save
+
+#### 4. Enable HTTPS on Your Domain
+
+**Choose one approach:**
+
+**Option A: Flexible SSL** (Easiest - recommended for quick start)
+1. Cloudflare Dashboard → **SSL/TLS**
+2. Mode: Set to **"Flexible"**
+3. Your nginx serves HTTP, Cloudflare encrypts to visitors
+4. No setup needed on Synology
+
+**Option B: Full SSL** (More secure)
+1. On Synology, create self-signed cert:
+   ```bash
+   ssh admin@192.168.1.100
+   openssl req -x509 -newkey rsa:4096 \
+     -keyout /volume2/docker/resume/key.pem \
+     -out /volume2/docker/resume/cert.pem \
+     -days 365 -nodes \
+     -subj "/CN=wesleyjeantyresume.com"
+   ```
+
+2. Update docker-compose.yml to mount SSL certs:
+   ```yaml
+   frontend:
+     volumes:
+       # ... existing volumes ...
+       - /volume2/docker/resume/cert.pem:/etc/nginx/cert.pem
+       - /volume2/docker/resume/key.pem:/etc/nginx/key.pem
+   ```
+
+3. Update nginx.conf to use HTTPS:
+   ```nginx
+   server {
+       listen 443 ssl;
+       listen [::]:443 ssl;
+       server_name wesleyjeantyresume.com www.wesleyjeantyresume.com;
+
+       ssl_certificate /etc/nginx/cert.pem;
+       ssl_certificate_key /etc/nginx/key.pem;
+
+       # ... rest of config ...
+   }
+
+   # Redirect HTTP to HTTPS
+   server {
+       listen 80;
+       server_name wesleyjeantyresume.com www.wesleyjeantyresume.com;
+       return 301 https://$server_name$request_uri;
+   }
+   ```
+
+4. Restart containers:
+   ```bash
+   cd /volume2/docker/resume
+   docker-compose restart frontend
+   ```
+
+5. In Cloudflare → SSL/TLS:
+   - Mode: Set to **"Full"** (strict)
+   - Enable: **"Always Use HTTPS"**
+
+#### 5. Test Your Setup
+
+```bash
+# Verify DNS is working
+nslookup wesleyjeantyresume.com
+# Should show Cloudflare IP (1.1.1.1 resolves to Cloudflare)
+
+# Test HTTPS (should be working)
+curl -I https://wesleyjeantyresume.com
+
+# Visit in browser
+# https://wesleyjeantyresume.com
+```
+
+#### 6. Set Up Caching Rules
+
+In Cloudflare Dashboard → **Rules** → **Page Rules**:
+
+1. **Rule 1: Cache Static Assets**
+   - URL: `wesleyjeantyresume.com/css/*`
+   - Action: Cache Level = Cache Everything
+   - Browser Cache TTL = 30 days
+
+2. **Rule 2: Cache JS**
+   - URL: `wesleyjeantyresume.com/js/*`
+   - Action: Cache Level = Cache Everything
+   - Browser Cache TTL = 7 days
+
+3. **Rule 3: Don't Cache API**
+   - URL: `wesleyjeantyresume.com/api/*`
+   - Action: Cache Level = Bypass
+   - Browser Cache TTL = 10 minutes
+
+4. **Rule 4: Home Page**
+   - URL: `wesleyjeantyresume.com/`
+   - Action: Cache Level = Bypass
+   - (Allows counter increments to work)
+
+#### 7. Email Forwarding (Optional)
+
+Route emails sent to `hello@wesleyjeantyresume.com`:
+
+1. Cloudflare Dashboard → **Email** → **Email Routing**
+2. **Create Route**:
+   - From: `hello@wesleyjeantyresume.com`
+   - To: Your personal email
+3. Save
+4. Send test email to verify
+
+#### 8. Monitor Your Site
+
+1. **View Analytics**: Cloudflare Dashboard → **Analytics**
+   - See visitors, cache hit rate, threats blocked
+   - Verify traffic coming through Cloudflare
+
+2. **Check SSL Certificate**:
+   - Visit https://www.ssllabs.com/ssltest/analyze.html?d=wesleyjeantyresume.com
+   - Should show **A or A+** rating
+
+3. **Purge Cache if Needed**:
+   - Make changes to site
+   - Cloudflare Dashboard → **Caching** → **Purge Cache** → **Purge Everything**
+
+### Troubleshooting Your Domain
+
+#### DNS Not Resolving
+```bash
+# Check nameservers are correct
+dig wesleyjeantyresume.com
+# Should show: ns1.cloudflare.com, ns2.cloudflare.com
+
+# If not updated yet, wait and retry (up to 24 hours)
+```
+
+#### HTTPS Error (SSL_ERROR_RX_RECORD_TOO_LONG)
+- **Solution**: Switch SSL mode to "Flexible" if using unencrypted HTTP on Synology
+- Or enable Full SSL per instructions above
+
+#### Site Not Loading
+1. Verify Docker containers running:
+   ```bash
+   ssh admin@192.168.1.100
+   docker-compose ps
+   ```
+2. Check Cloudflare is pointing to correct IP
+3. Check firewall allows port 80/443
+
+#### Cache Not Working
+- Purge cache: Cloudflare Dashboard → Caching → Purge Cache
+- Verify Page Rules are configured correctly
+- Check Safari dev tools for `cf-cache-status` header
+
+### Summary
+
+Your domain is now:
+- ✅ Hosted on Synology NAS (saves $100+/year vs cloud providers)
+- ✅ Protected by Cloudflare (DDoS protection, faster cache)
+- ✅ Encrypted with HTTPS (Cloudflare provides free SSL)
+- ✅ Fast globally with CDN caching
+- ✅ Ready for `wesleyjeantyresume.com` visits!
+
+**Next**: Visit https://wesleyjeantyresume.com to verify everything works
 
 ## Comparison: GCP vs Synology + Cloudflare
 

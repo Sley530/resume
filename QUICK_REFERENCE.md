@@ -9,7 +9,7 @@ Quick commands for common deployment tasks.
 ssh admin@192.168.1.100
 
 # Navigate to project
-cd /volume1/docker/resume
+cd /volume2/docker/resume
 
 # Start everything
 docker-compose up -d
@@ -128,7 +128,7 @@ docker-compose up -d
 watch docker stats
 
 # Check disk usage
-du -sh /volume1/docker/resume
+du -sh /volume2/docker/resume
 
 # Database optimization
 docker exec resume-api sqlite3 /data/resume.db "VACUUM;"
@@ -138,10 +138,10 @@ docker exec resume-api sqlite3 /data/resume.db "VACUUM;"
 
 ```bash
 # Full backup
-tar -czf ~/resume_backup_$(date +%Y%m%d).tar.gz -C /volume1/docker resume
+tar -czf ~/resume_backup_$(date +%Y%m%d).tar.gz -C /volume2/docker resume
 
 # Restore
-tar -xzf ~/resume_backup_YYYYMMDD.tar.gz -C /volume1/docker
+tar -xzf ~/resume_backup_YYYYMMDD.tar.gz -C /volume2/docker
 
 # Just database
 docker cp resume-api:/data/resume.db ~/resume_$(date +%Y%m%d).db
@@ -266,7 +266,7 @@ docker-compose logs backend | tail -1
 0 2 * * * docker exec resume-api cp /data/resume.db /data/resume_$(date +\%Y\%m\%d).db
 
 # Keep last 30 days of backups
-0 2 * * * find /volume1/docker/resume/data -name "resume_*.db" -mtime +30 -delete
+0 2 * * * find /volume2/docker/resume/data -name "resume_*.db" -mtime +30 -delete
 ```
 
 ---

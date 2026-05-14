@@ -27,7 +27,7 @@ ping synology
 
 ```bash
 # From your computer (Linux/Mac)
-scp -r /path/to/resume admin@192.168.1.100:/volume1/
+scp -r /path/to/resume admin@192.168.1.100:/volume2/
 ```
 
 ## Start Docker Containers
@@ -37,7 +37,7 @@ scp -r /path/to/resume admin@192.168.1.100:/volume1/
 ssh admin@192.168.1.100
 
 # Go to project directory
-cd /volume1/resume
+cd /volume2/resume
 
 # Start everything
 docker-compose up -d
@@ -59,7 +59,7 @@ docker cp resume-api:/data/resume.db ~/resume_backup.db
 
 # Full backup
 tar -czf ~/resume_backup_$(date +%Y%m%d).tar.gz \
-  -C /volume1 resume
+  -C /volume2 resume
 ```
 
 ## View Logs

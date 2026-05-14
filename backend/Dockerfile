@@ -4,7 +4,7 @@ FROM python:3.12-slim as builder
 WORKDIR /app
 
 # Install dependencies
-COPY api/requirements.txt .
+COPY backend/api/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Final stage
@@ -17,7 +17,7 @@ COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/pytho
 COPY --from=builder /usr/local/bin/ /usr/local/bin/
 
 # Copy app code
-COPY api/ .
+COPY backend/api/ .
 
 # Create data directory for SQLite database
 RUN mkdir -p /data
