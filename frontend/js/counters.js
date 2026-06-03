@@ -6,6 +6,7 @@
 // Use relative URL by default (works with nginx proxy)
 // Or set API_URL to a specific host if needed (e.g., 'http://api.example.com')
 const API_URL = window.location.origin || 'http://localhost:5000';
+const SITE_COUNTER_URL = API_URL + '/visitor';
 
 // ==========================================
 // SITE VIEW COUNTER (all pages) — backed by Firestore
@@ -14,27 +15,33 @@ async function initViewCounter() {
   const viewCounterEl = document.getElementById('view-counter');
   if (!viewCounterEl) return;
 
+  const cachedCount = localStorage.getItem('visitorCount');
+  if (cachedCount !== null && cachedCount !== '') {
+    viewCounterEl.textContent = cachedCount;
+  }
+
   try {
     const alreadyCounted = sessionStorage.getItem('hasVisited');
 
     if (!alreadyCounted) {
-      const res = await fetch(API_URL, {
+      const res = await fetch(SITE_COUNTER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       });
-      if (!res.ok) { viewCounterEl.textContent = '–'; return; }
+      if (!res.ok) { return; }
       const data = await res.json();
       sessionStorage.setItem('hasVisited', 'true');
+      localStorage.setItem('visitorCount', String(data.count));
       animateCounter(viewCounterEl, data.count);
     } else {
-      const res = await fetch(API_URL);
-      if (!res.ok) { viewCounterEl.textContent = '–'; return; }
+      const res = await fetch(SITE_COUNTER_URL);
+      if (!res.ok) { return; }
       const data = await res.json();
+      localStorage.setItem('visitorCount', String(data.count));
       animateCounter(viewCounterEl, data.count);
     }
   } catch (err) {
     console.error('Visitor counter error:', err);
-    viewCounterEl.textContent = '–';
   }
 }
 
@@ -214,4 +221,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initBlogViewCounter();
   initDownloadCounter();
   initBlogInteractions();
+});
+
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    initViewCounter();
+  }
 });

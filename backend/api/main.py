@@ -181,6 +181,19 @@ def site_counter():
     count = get_count('visitor_count')
     return jsonify({"count": count})
 
+@app.route('/visitor', methods=['GET', 'POST', 'OPTIONS'])
+def visitor_counter():
+    """Dedicated site visitor counter endpoint"""
+    if request.method == 'OPTIONS':
+        return '', 204
+
+    if request.method == 'POST':
+        count = increment_count('visitor_count')
+        return jsonify({"count": count})
+
+    count = get_count('visitor_count')
+    return jsonify({"count": count})
+
 @app.route('/blog', methods=['GET', 'POST', 'OPTIONS'])
 def blog_counter():
     """Blog page view counter"""

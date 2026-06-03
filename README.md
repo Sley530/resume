@@ -112,11 +112,13 @@ ssh admin@192.168.1.100
 
 # 3. Navigate and deploy
 cd /volume2/docker/resume
-docker-compose up -d
+docker compose up -d
 
 # 4. Visit your resume
 # Open: http://192.168.1.100
 ```
+
+If you are using Cloudflare Tunnel, add `CLOUDFLARE_TUNNEL_TOKEN` to `.env` before running the Compose command.
 
 **See [SYNOLOGY_DEPLOYMENT.md](SYNOLOGY_DEPLOYMENT.md) for detailed instructions.**
 
