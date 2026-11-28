@@ -523,3 +523,32 @@ a.cert:hover .arrow { transform: translate(2px, -2px); color: var(--accent); }
 .summary-short { display: none; }
 .onepage .summary-short { display: block; }
 .onepage .summary-full { display: none; }
+
+/* ---- Infrastructure: builds, lanes, migration ----------------------------- */
+.build-head { margin: 0 0 1.25rem; }
+.build-head h3 { font-size: clamp(1.2rem, 2.2vw, 1.45rem); margin: .6rem 0 .3rem; }
+.build-head p { color: var(--muted); margin: 0; font-size: .95rem; }
+.build-badge {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border-radius: 999px;
+  font: 600 .7rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-soft); background: var(--surface-2); border: 1px solid var(--border);
+}
+.build-badge.live { color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); background: color-mix(in srgb, var(--success) 10%, transparent); }
+.lane-label { margin: 1.25rem 0 .6rem; font: 600 .72rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.arch.arch-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .arch.arch-3 { grid-template-columns: 1fr; } }
+
+.migration { margin: 3.5rem 0; padding: clamp(1.25rem, 3vw, 1.75rem); border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--bg-soft); }
+.migration-head h3 { font-size: 1.15rem; margin: .6rem 0 1rem; }
+.arrow-sep { color: var(--accent); margin: 0 .25rem; }
+.compare { display: grid; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); font-size: .9rem; }
+.compare-row { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; }
+.compare-row > span { padding: .7rem 1rem; border-top: 1px solid var(--border); color: var(--text-soft); }
+.compare-row > span + span { border-left: 1px solid var(--border); }
+.compare-row > span:first-child { font-weight: 600; color: var(--text); }
+.compare-th > span { border-top: 0; font: 600 .7rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; background: var(--surface-2); }
+@media (max-width: 640px) {
+  .compare { font-size: .82rem; }
+  .compare-row { grid-template-columns: .9fr 1fr 1fr; }
+  .compare-row > span { padding: .55rem .6rem; }
+}

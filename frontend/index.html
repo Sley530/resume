@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site.css?v=6">
+  <link rel="stylesheet" href="/css/site.css?v=7">
   <script src="/js/theme.js?v=4"></script>
 
   <script type="application/ld+json">
@@ -308,9 +308,15 @@
           <span class="eyebrow">Cloud Resume Challenge</span>
           <h2>How this site runs</h2>
           <p>
-            Originally built on Google Cloud, now self-hosted on my Synology NAS (private cloud). Every request below travels
-            this path — and the numbers in this panel are live.
+            I built this site twice: first serverless on Google Cloud with Terraform, then migrated it to my own
+            Synology NAS (private cloud). Same frontend, same API contract, very different trade-offs.
           </p>
+        </div>
+
+        <div class="build-head reveal">
+          <span class="build-badge live"><span class="live-dot" aria-hidden="true"></span>v2 · Live now</span>
+          <h3>Self-hosted on Synology NAS (private cloud)</h3>
+          <p>Every request travels this path, and the numbers below are live.</p>
         </div>
 
         <div class="arch reveal">
@@ -358,6 +364,80 @@
           <li class="chip">Nginx</li><li class="chip">Python · Flask</li><li class="chip">SQLite</li><li class="chip">Vanilla JS</li>
           <li class="chip">pytest</li><li class="chip">GitHub Actions</li>
           <li class="chip"><a href="https://github.com/sley530/resume" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+        </ul>
+
+        <!-- Migration: GCP → Synology -->
+        <div class="migration reveal">
+          <div class="migration-head">
+            <span class="build-badge">Migration</span>
+            <h3>Google Cloud <span class="arrow-sep" aria-hidden="true">→</span> Synology NAS (private cloud)</h3>
+          </div>
+          <div class="compare" role="table" aria-label="Google Cloud versus Synology NAS">
+            <div class="compare-row compare-th" role="row"><span role="columnheader"></span><span role="columnheader">v1 · Google Cloud</span><span role="columnheader">v2 · Synology NAS</span></div>
+            <div class="compare-row" role="row"><span role="rowheader">API latency</span><span role="cell">100–200 ms on cold start</span><span role="cell">5–20 ms, always warm</span></div>
+            <div class="compare-row" role="row"><span role="rowheader">Cost</span><span role="cell">Pay per use</span><span role="cell">One-time hardware</span></div>
+            <div class="compare-row" role="row"><span role="rowheader">Scaling</span><span role="cell">Automatic, 0–5 instances</span><span role="cell">Fixed containers</span></div>
+            <div class="compare-row" role="row"><span role="rowheader">Data</span><span role="cell">Firestore (NoSQL), Google-managed</span><span role="cell">SQLite on my hardware, I own backups</span></div>
+            <div class="compare-row" role="row"><span role="rowheader">Operations</span><span role="cell">Managed by Google</span><span role="cell">Updates &amp; patching on me</span></div>
+          </div>
+        </div>
+
+        <!-- v1: Google Cloud (serverless) -->
+        <div class="build-head reveal">
+          <span class="build-badge">v1 · Where it started</span>
+          <h3>Serverless on Google Cloud</h3>
+          <p>Project <span class="mono">cloud-resume-challenge</span> in us-east1, fully defined in Terraform. The site and the API took separate paths.</p>
+        </div>
+
+        <p class="lane-label reveal">Website</p>
+        <div class="arch arch-3 reveal">
+          <div class="card arch-node">
+            <span class="arch-tag">01</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#users"/></svg></div>
+            <h3>You</h3>
+            <p>Request resolves to a global static IP via DNS.</p>
+          </div>
+          <div class="card arch-node">
+            <span class="arch-tag">02</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#globe"/></svg></div>
+            <h3>Load Balancer + Cloud CDN</h3>
+            <p>Global external load balancer with a CDN-enabled backend bucket.</p>
+          </div>
+          <div class="card arch-node">
+            <span class="arch-tag">03</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#box"/></svg></div>
+            <h3>Cloud Storage</h3>
+            <p>Public bucket in us-east1 hosting the HTML, CSS, JS and PDF.</p>
+          </div>
+        </div>
+
+        <p class="lane-label reveal">Visitor counter API</p>
+        <div class="arch arch-3 reveal">
+          <div class="card arch-node">
+            <span class="arch-tag">01</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#code"/></svg></div>
+            <h3>Browser JS</h3>
+            <p>Page script calls the function URL to read and increment counters.</p>
+          </div>
+          <div class="card arch-node">
+            <span class="arch-tag">02</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#activity"/></svg></div>
+            <h3>Cloud Functions (gen 2)</h3>
+            <p>Python 3.12 on Cloud Run, scales 0–5 instances, 256 MB.</p>
+          </div>
+          <div class="card arch-node">
+            <span class="arch-tag">03</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#database"/></svg></div>
+            <h3>Firestore</h3>
+            <p>Native mode, nam5 multi-region, reached through a least-privilege service account.</p>
+          </div>
+        </div>
+
+        <ul class="chips stack-list reveal" aria-label="v1 tech stack">
+          <li class="chip chip-accent">Google Cloud</li><li class="chip">Terraform</li><li class="chip">Ansible + Vault</li>
+          <li class="chip">IAM service accounts</li><li class="chip">Cloud Build</li><li class="chip">Artifact Registry</li>
+          <li class="chip">Python 3.12</li><li class="chip">pytest (mocked Firestore)</li>
+          <li class="chip"><a href="https://github.com/Sley530/cloud-resume-challenge" target="_blank" rel="noopener noreferrer">View v1 source ↗</a></li>
         </ul>
       </div>
     </section>
