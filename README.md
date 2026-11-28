@@ -91,4 +91,5 @@ CSS/JS.
 ## Updating resume content
 
 Edit `frontend/resume.html` (and the matching timeline/skills on `frontend/index.html`), then run
-`scripts/build-pdf.sh` so the downloadable PDF matches.
+`scripts/build-pdf.sh` so the downloadable PDF matches. Bump the `?v=` on the PDF link in
+`resume.html` so Cloudflare serves the new file immediately.
