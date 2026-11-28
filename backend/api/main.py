@@ -23,6 +23,7 @@ import os
 import re
 import secrets
 import sqlite3
+import time
 from contextlib import closing
 from datetime import datetime, timezone
 
@@ -97,7 +98,16 @@ def init_db(path: str) -> str:
     """Create tables (idempotent) and return the hashing salt."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with closing(connect(path)) as conn:
-        conn.execute("PRAGMA journal_mode = WAL")
+        # Switching to WAL needs an exclusive lock; retry briefly in case
+        # another process is starting up at the same moment.
+        for attempt in range(20):
+            try:
+                conn.execute("PRAGMA journal_mode = WAL")
+                break
+            except sqlite3.OperationalError:
+                if attempt == 19:
+                    raise
+                time.sleep(0.25)
         conn.executescript(SCHEMA)
         conn.execute(
             "INSERT OR IGNORE INTO settings (key, value) VALUES ('salt', ?)",
