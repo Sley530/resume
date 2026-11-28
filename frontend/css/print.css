@@ -52,3 +52,7 @@ a { color: inherit !important; text-decoration: none !important; }
 .cert-list li { font-size: 9pt; }
 .cert-list svg { width: 9pt; height: 9pt; margin-top: 2pt; }
 .cert-list .pending small { font-size: 7.5pt; }
+
+/* Keep sidebar sections (heading + list) on one page */
+aside .doc-section { break-inside: avoid; }
+.doc-section > h2 { break-after: avoid; }
