@@ -93,6 +93,8 @@ body {
   flex-direction: column;
 }
 main { flex: 1; }
+/* Decorative glows must never widen the page (no sideways scroll on phones) */
+html, body { overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -110,7 +112,7 @@ strong { color: var(--text); font-weight: 600; }
 .mono { font-family: var(--font-mono); }
 
 /* Subtle engineering-grid backdrop behind hero areas */
-.backdrop { position: relative; isolation: isolate; }
+.backdrop { position: relative; isolation: isolate; overflow-x: clip; }
 .backdrop::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image:
