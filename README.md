@@ -22,7 +22,7 @@ Visitor ──HTTPS──▶ Cloudflare (DNS · TLS · CDN · WAF)
 
 | Path | What |
 | --- | --- |
-| `frontend/` | Static site: home, resume, blog, 404. Vanilla HTML/CSS/JS, no CDNs, self-hosted fonts. |
+| `frontend/` | Static site: home, resume, Field Notes (`/notes`), 404. Vanilla HTML/CSS/JS, no CDNs, self-hosted fonts. |
 | `frontend/Paul-Wesley_Jeanty_Resume.pdf` | Generated from `/resume` by `scripts/build-pdf.sh`. |
 | `backend/api/main.py` | Flask API: visitor/blog/download counters and blog reactions. |
 | `backend/tests/` | pytest suite (runs in CI). |

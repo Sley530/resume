@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building my resume twice: Google Cloud serverless → Synology private cloud · Field Notes</title>
+  <meta name="description" content="How I built my Cloud Resume Challenge site serverless on Google Cloud with Terraform, moved it to a Synology NAS private cloud, and what broke while hardening it.">
+  <link rel="canonical" href="https://wesleyjeantyresume.com/notes/resume-migration">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building my resume twice: Google Cloud serverless → Synology private cloud">
+  <meta property="og:url" content="https://wesleyjeantyresume.com/notes/resume-migration">
+  <meta property="og:image" content="https://wesleyjeantyresume.com/img/profile.jpg">
+
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=8">
+  <script src="/js/theme.js?v=4"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Building my resume twice: Google Cloud serverless → Synology private cloud",
+    "datePublished": "2026-11-28",
+    "author": { "@type": "Person", "name": "Paul-Wesley Jeanty", "url": "https://wesleyjeantyresume.com/" },
+    "about": ["Cloud Resume Challenge", "Google Cloud", "Terraform", "Docker", "Synology NAS", "Cloudflare Tunnel"]
+  }
+  </script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="Paul-Wesley Jeanty — home">
+        <span class="brand-mark">PJ</span>
+        <span class="brand-name">Wesley Jeanty</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/notes" aria-current="page">Field Notes</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="visit-pill" title="Field Notes readers">
+          <svg aria-hidden="true"><use href="/img/icons.svg#book"/></svg>
+          <span data-count="blog">0</span><span class="visit-label">&nbsp;readers</span>
+        </span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle light mode">
+          <svg class="icon-moon" aria-hidden="true"><use href="/img/icons.svg#moon"/></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="/img/icons.svg#sun"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="/resume">Resume</a>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg aria-hidden="true"><use href="/img/icons.svg#menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="container article">
+      <a class="crumbs" href="/notes"><svg aria-hidden="true"><use href="/img/icons.svg#arrow-left"/></svg>Field Notes</a>
+
+      <header class="article-head">
+        <span class="eyebrow">Cloud Resume Challenge · Deep dive</span>
+        <h1>Building my resume twice: Google Cloud serverless → Synology private cloud</h1>
+        <div class="meta"><time datetime="2026-11-28">November 28, 2026</time><span>8 min read</span></div>
+        <p class="lead">
+          The Cloud Resume Challenge asks you to put your resume online with a real cloud stack behind it. I did it
+          twice: first serverless on Google Cloud, fully in Terraform, then on a Synology NAS I run as a private cloud.
+          Here's how each version worked, why I moved, and what broke when I hardened it.
+        </p>
+      </header>
+
+      <h2>Version 1: serverless on Google Cloud</h2>
+      <p>
+        The first build lived in a Google Cloud project in <code>us-east1</code>, and every resource was defined in
+        Terraform. The website and the visitor-counter API took two separate paths:
+      </p>
+      <ul>
+        <li>
+          <strong>Website:</strong> the HTML, CSS, JavaScript and PDF sat in a public Cloud Storage bucket. A
+          CDN-enabled backend bucket sat behind a global external load balancer with a reserved static IP, and DNS
+          pointed at that IP.
+        </li>
+        <li>
+          <strong>API:</strong> a 2nd-gen Cloud Function (Python 3.12, running on Cloud Run) handled the counters. It
+          scaled from 0 to 5 instances with 256 MB each and stored counts in Firestore (Native mode, <code>nam5</code>
+          multi-region). The function ran as its own service account that could only read and write Firestore.
+        </li>
+      </ul>
+
+      <h3>Deploying it</h3>
+      <p>
+        I didn't want a long-lived cloud key sitting on my laptop, so deployment ran through Ansible. A single
+        <code>bin/deploy</code> script ran a playbook that:
+      </p>
+      <ol>
+        <li>decrypted the deployer's service-account key from Ansible Vault and wrote it to disk with <code>0600</code> permissions,</li>
+        <li>ran <code>terraform init</code> and <code>terraform apply</code> with that key,</li>
+        <li>deleted the key file again.</li>
+      </ol>
+      <p>
+        Terraform also zipped the function source, uploaded it to its own bucket, and turned on the APIs the function
+        needed (Cloud Functions, Cloud Build, Cloud Run, Artifact Registry and Firestore). The function had unit
+        tests that mocked Firestore, so they ran without touching a real project.
+      </p>
+
+      <h2>Why I moved it home</h2>
+      <p>
+        Serverless did its job, but for a small personal site the trade-offs leaned the other way. A cold function
+        took 100–200 ms to answer the first request, the bill was usage-based, and the data lived in someone else's
+        database. I already run a Synology DS925+ at home, so I moved the site onto it as a private cloud.
+      </p>
+
+      <div class="compare" role="table" aria-label="Google Cloud versus Synology NAS">
+        <div class="compare-row compare-th" role="row"><span role="columnheader"></span><span role="columnheader">v1 · Google Cloud</span><span role="columnheader">v2 · Synology NAS</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">API latency</span><span role="cell">100–200 ms on cold start</span><span role="cell">5–20 ms, always warm</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">Cost</span><span role="cell">Pay per use</span><span role="cell">One-time hardware</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">Scaling</span><span role="cell">Automatic, 0–5 instances</span><span role="cell">Fixed containers</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">Data</span><span role="cell">Firestore, Google-managed</span><span role="cell">SQLite on my hardware</span></div>
+        <div class="compare-row" role="row"><span role="rowheader">Operations</span><span role="cell">Managed by Google</span><span role="cell">Backups, updates &amp; patching on me</span></div>
+      </div>
+      <p>
+        That last row is the honest cost: on the NAS I'm the one responsible for backups, updates and uptime. For a
+        resume site that's a fair trade, and it's good practice for exactly the work I do every day.
+      </p>
+
+      <h2>Version 2: Docker on a Synology private cloud</h2>
+      <p>The site now runs as a small Docker Compose stack on the NAS:</p>
+      <ul>
+        <li>
+          <strong>Cloudflare Tunnel</strong> publishes the site. The <code>cloudflared</code> container makes an
+          outbound connection to Cloudflare, so <em>no ports are open on my router</em>. Cloudflare provides DNS, TLS,
+          caching and a firewall in front of it.
+        </li>
+        <li>
+          <strong>Nginx</strong> serves the static files and proxies <code>/api</code> to the backend. It also sends
+          security headers (including a strict Content Security Policy), rate-limits the API, and logs the real client
+          IP from Cloudflare.
+        </li>
+        <li>
+          <strong>A Flask API</strong> under Gunicorn replaces the Cloud Function. It runs as a non-root user on a
+          read-only filesystem.
+        </li>
+        <li>
+          <strong>SQLite</strong> (in WAL mode) on a persistent Docker volume replaces Firestore.
+        </li>
+      </ul>
+
+      <h3>Counting visitors without storing IPs</h3>
+      <p>
+        The first counter went up on every page load, so a refresh counted as a new visitor. Now each visitor is
+        identified by a salted SHA-256 hash of their IP address and browser, and counted once per day. Raw IPs are
+        never stored. Blog reactions work the same way: one per visitor per post, so clicking repeatedly doesn't
+        inflate them. Counter updates are single atomic SQL statements, so two simultaneous visits can't overwrite
+        each other.
+      </p>
+
+      <h3>CI on every push</h3>
+      <p>
+        GitHub Actions runs the API's tests (including a concurrency test and one confirming an old database keeps
+        its counts), builds the Docker image, and checks both the Nginx config and the Compose file on every push to
+        <code>main</code>.
+      </p>
+
+      <h2>What broke while hardening it</h2>
+      <p>
+        When I redesigned the site and tightened up the stack, the upgrade did not go perfectly. These four lessons
+        were worth the downtime.
+      </p>
+
+      <h3>1. "database is locked" on first boot</h3>
+      <p>
+        The new API turns on SQLite's WAL mode at startup. Gunicorn starts two worker processes, and both tried to
+        convert the existing database at the same moment. Switching modes needs an exclusive lock, so one worker failed
+        and took the server down with it. My tests hadn't caught it because they run a single process.
+      </p>
+      <p>
+        <strong>Fix:</strong> Gunicorn's <code>--preload</code> flag runs setup once in the main process before the
+        workers start, with a short retry as a safety net. <strong>Lesson:</strong> test startup the way production
+        actually starts.
+      </p>
+
+      <h3>2. A Docker network that already existed</h3>
+      <p>
+        I added a one-time helper container to fix file ownership on the data volume. Because it didn't declare a
+        network, Compose tried to create its default project network. An unrelated, unlabeled network with that exact
+        name was already on the NAS, and Compose refused to adopt it.
+      </p>
+      <p>
+        <strong>Fix:</strong> the helper doesn't need a network at all, so it now runs with
+        <code>network_mode: none</code>. <strong>Lesson:</strong> look at what's already on the host before deploying.
+        The old site kept serving the whole time because Compose failed before touching anything.
+      </p>
+
+      <h3>3. The CDN kept serving the old resume</h3>
+      <p>
+        After updating my resume, the live PDF was still the old one. Nginx told browsers and Cloudflare to cache
+        PDFs for a week, and Cloudflare did exactly that.
+      </p>
+      <p>
+        <strong>Fix:</strong> the download link now includes a version string (<code>?v=…</code>) that changes with
+        every update, and PDFs are cached for an hour instead of a week. <strong>Lesson:</strong> pick a cache policy
+        for how often a file changes, not just for speed.
+      </p>
+
+      <h3>4. A config reload that didn't reload</h3>
+      <p>
+        I changed <code>nginx.conf</code> and reloaded Nginx, but the new rule never applied. The file is mounted into
+        the container on its own, and my deploy replaced it with a <em>new</em> file. Docker's mount still pointed at
+        the old one, so Nginx re-read the old config.
+      </p>
+      <p>
+        <strong>Fix:</strong> recreate the container after changing that file (now documented in the README).
+        <strong>Lesson:</strong> "reloaded successfully" isn't the same as "running the new config", so verify the
+        behavior, not the exit code.
+      </p>
+
+      <h2>Takeaways</h2>
+      <ul>
+        <li><strong>Managed and self-hosted are both valid.</strong> Choose based on latency, cost, data ownership and who carries the pager.</li>
+        <li><strong>Infrastructure as code pays off twice:</strong> once when you build it, and again when you need to know exactly what you built.</li>
+        <li><strong>Back up before you touch anything.</strong> Every change to the live site starts with a database backup and a copy of the current files.</li>
+        <li><strong>Verify from the outside.</strong> Health checks passing on the server isn't the same as the public URL serving the right thing.</li>
+      </ul>
+
+      <aside class="card article-links">
+        <h3>See the code</h3>
+        <ul>
+          <li><a href="https://github.com/Sley530/cloud-resume-challenge" target="_blank" rel="noopener noreferrer">v1: Google Cloud + Terraform ↗</a></li>
+          <li><a href="https://github.com/Sley530/resume" target="_blank" rel="noopener noreferrer">v2: Docker on Synology ↗</a></li>
+          <li><a href="/#infrastructure">Live architecture diagram and stats</a></li>
+        </ul>
+      </aside>
+
+      <div class="reactions" aria-label="Reactions">
+        <button class="reaction" type="button" data-post="resume-migration" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+        <button class="reaction" type="button" data-post="resume-migration" data-type="thumbsup" aria-pressed="false" aria-label="Like"><span class="emoji" aria-hidden="true">👍</span><span class="count">0</span></button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> Paul-Wesley Jeanty</p>
+      <p class="footer-meta"><span class="live-dot" aria-hidden="true"></span>Self-hosted on Synology NAS (private cloud) · served via Cloudflare</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js?v=3" defer></script>
+</body>
+</html>
