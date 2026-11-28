@@ -288,13 +288,13 @@ a.card:hover, .card.hoverable:hover { border-color: color-mix(in srgb, var(--acc
 }
 .float-chip svg { width: 16px; height: 16px; color: var(--accent); }
 .float-chip small { display: block; font: 500 .68rem/1.2 var(--font-mono); color: var(--muted); }
-.float-chip.one { left: -28px; bottom: 18%; }
+.float-chip.one { left: -28px; top: -16px; }
 .float-chip.two { right: -22px; bottom: -18px; }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .portrait { order: -1; width: min(72%, 300px); }
-  .float-chip.one { left: -14px; top: 3%; bottom: auto; }
+  .float-chip.one { left: -14px; top: -16px; }
   .float-chip.two { right: -14px; }
 }
 
@@ -582,3 +582,18 @@ a.cert:hover .arrow { transform: translate(2px, -2px); color: var(--accent); }
 .article-links h3 { margin-top: 0; }
 .article-links ul { list-style: none; padding: 0; margin: 0; }
 .article-links li { margin: .35rem 0; }
+
+/* ---- Back to top ------------------------------------------------------------ */
+.to-top {
+  position: fixed; z-index: 60;
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: 0; cursor: pointer; box-shadow: 0 10px 28px -10px rgba(0,0,0,.55);
+  opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none;
+  transition: opacity .25s var(--ease), transform .25s var(--ease), box-shadow .2s;
+}
+.to-top svg { width: 22px; height: 22px; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { box-shadow: var(--glow); }
+@media (min-width: 861px) { .to-top { right: 1.5rem; bottom: 1.5rem; } }

@@ -75,3 +75,5 @@ html, body { line-height: 1.38; }
 .onepage .job .org { margin-bottom: 1pt; }
 .onepage .skill-group.minor,
 .onepage .cert-list li.minor { display: none; }
+
+.to-top { display: none !important; }

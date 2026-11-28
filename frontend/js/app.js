@@ -80,6 +80,24 @@
     els.forEach((el) => io.observe(el));
   }
 
+  // Floating "back to top" button, shown once the visitor has scrolled down.
+  function initBackToTop() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'to-top no-print';
+    btn.setAttribute('aria-label', 'Back to top');
+    btn.innerHTML = '<svg aria-hidden="true"><use href="/img/icons.svg?v=2#arrow-up"/></svg>';
+    document.body.appendChild(btn);
+    const toggle = () => btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.9);
+    toggle();
+    window.addEventListener('scroll', toggle, { passive: true });
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      const target = $('.brand') || $('a, button');
+      if (target) target.focus({ preventScroll: true }); // keep keyboard users in sync
+    });
+  }
+
   function initYear() {
     $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
   }
@@ -209,6 +227,7 @@
     initNav();
     initReveal();
     initYear();
+    initBackToTop();
     initResume();
     initCounters();
     initStatus();
