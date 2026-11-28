@@ -287,12 +287,12 @@ a.card:hover, .card.hoverable:hover { border-color: color-mix(in srgb, var(--acc
 .float-chip svg { width: 16px; height: 16px; color: var(--accent); }
 .float-chip small { display: block; font: 500 .68rem/1.2 var(--font-mono); color: var(--muted); }
 .float-chip.one { left: -28px; bottom: 18%; }
-.float-chip.two { right: -22px; top: 10%; }
+.float-chip.two { right: -22px; bottom: -18px; }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .portrait { order: -1; width: min(72%, 300px); }
-  .float-chip.one { left: -14px; }
+  .float-chip.one { left: -14px; top: 3%; bottom: auto; }
   .float-chip.two { right: -14px; }
 }
 
