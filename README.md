@@ -85,7 +85,8 @@ sudo docker compose ps        # all services should be "healthy"
 v2 reuses the existing `resume_data` volume and database tables, so visitor/download/reaction counts
 carry over. The one-shot `volume-init` service fixes volume ownership for the new non-root API user.
 Old routes (`/visitor`, `/blog`, `/downloads`, `/interactions`) are replaced by `/api/...`;
-`/health` still works. After deploying, purge the Cloudflare cache once so browsers pick up the new
+`/health` still works. Note: `nginx.conf` is a single-file bind mount, so after changing it run
+`docker compose up -d --force-recreate frontend` (a plain reload keeps the old file). After deploying, purge the Cloudflare cache once so browsers pick up the new
 CSS/JS.
 
 ## Updating resume content

@@ -56,3 +56,4 @@ a { color: inherit !important; text-decoration: none !important; }
 /* Keep sidebar sections (heading + list) on one page */
 aside .doc-section { break-inside: avoid; }
 .doc-section > h2 { break-after: avoid; }
+.cert-list .detail small { font-size: 7.5pt; }

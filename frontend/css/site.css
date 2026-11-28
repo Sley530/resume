@@ -518,3 +518,4 @@ a.cert:hover .arrow { transform: translate(2px, -2px); color: var(--accent); }
 .hero-cta.center { justify-content: center; }
 .brand-name { white-space: nowrap; }
 @media (max-width: 480px) { .brand-name { display: none; } }
+.cert-list .detail small { display: block; font: 500 .68rem/1.3 var(--font-mono); color: var(--muted); }
