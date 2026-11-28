@@ -1,126 +1,93 @@
-"""
-Unit tests for the visitor_counter Cloud Function.
+import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 
-Uses unittest.mock to stub out Firestore so tests run without
-a real GCP project / emulator.
-"""
-
-import json
-import unittest
-from unittest.mock import MagicMock, patch
+import main
+from conftest import as_visitor
 
 
-class FakeRequest:
-    """Minimal stand-in for a Flask/functions-framework request."""
-
-    def __init__(self, method="GET"):
-        self.method = method
-
-
-class TestVisitorCounter(unittest.TestCase):
-    """Tests for the visitor_counter Cloud Function."""
-
-    @patch("main.firestore")
-    def test_get_returns_current_count(self, mock_firestore):
-        """GET should return the current counter value."""
-        # Arrange
-        mock_doc = MagicMock()
-        mock_doc.exists = True
-        mock_doc.to_dict.return_value = {"count": 42}
-
-        mock_doc_ref = MagicMock()
-        mock_doc_ref.get.return_value = mock_doc
-
-        mock_collection = MagicMock()
-        mock_collection.document.return_value = mock_doc_ref
-
-        mock_client = MagicMock()
-        mock_client.collection.return_value = mock_collection
-        mock_firestore.Client.return_value = mock_client
-
-        # Re-import so the patched client is used
-        import importlib
-        import main as module
-        module.db = mock_client
-
-        # Act
-        body, status, headers = module.visitor_counter(FakeRequest("GET"))
-        data = json.loads(body)
-
-        # Assert
-        self.assertEqual(status, 200)
-        self.assertEqual(data["count"], 42)
-        self.assertIn("Access-Control-Allow-Origin", headers)
-
-    @patch("main.firestore")
-    def test_post_increments_count(self, mock_firestore):
-        """POST should increment the counter by 1."""
-        mock_doc = MagicMock()
-        mock_doc.exists = True
-        mock_doc.to_dict.return_value = {"count": 10}
-
-        mock_doc_ref = MagicMock()
-        mock_doc_ref.get.return_value = mock_doc
-
-        mock_collection = MagicMock()
-        mock_collection.document.return_value = mock_doc_ref
-
-        mock_client = MagicMock()
-        mock_client.collection.return_value = mock_collection
-        mock_firestore.Client.return_value = mock_client
-
-        import main as module
-        module.db = mock_client
-
-        body, status, headers = module.visitor_counter(FakeRequest("POST"))
-        data = json.loads(body)
-
-        self.assertEqual(status, 200)
-        self.assertEqual(data["count"], 11)
-        mock_doc_ref.update.assert_called_once_with({"count": 11})
-
-    @patch("main.firestore")
-    def test_options_returns_204(self, mock_firestore):
-        """OPTIONS (CORS preflight) should return 204 with CORS headers."""
-        mock_client = MagicMock()
-        mock_firestore.Client.return_value = mock_client
-
-        import main as module
-        module.db = mock_client
-
-        body, status, headers = module.visitor_counter(FakeRequest("OPTIONS"))
-
-        self.assertEqual(status, 204)
-        self.assertEqual(body, "")
-        self.assertIn("Access-Control-Allow-Origin", headers)
-        self.assertIn("Access-Control-Allow-Methods", headers)
-
-    @patch("main.firestore")
-    def test_get_creates_counter_if_missing(self, mock_firestore):
-        """GET on a fresh Firestore should create the counter at 0."""
-        mock_doc = MagicMock()
-        mock_doc.exists = False
-
-        mock_doc_ref = MagicMock()
-        mock_doc_ref.get.return_value = mock_doc
-
-        mock_collection = MagicMock()
-        mock_collection.document.return_value = mock_doc_ref
-
-        mock_client = MagicMock()
-        mock_client.collection.return_value = mock_collection
-        mock_firestore.Client.return_value = mock_client
-
-        import main as module
-        module.db = mock_client
-
-        body, status, _ = module.visitor_counter(FakeRequest("GET"))
-        data = json.loads(body)
-
-        self.assertEqual(status, 200)
-        self.assertEqual(data["count"], 0)
-        mock_doc_ref.set.assert_called_once_with({"count": 0})
+def test_health(client):
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "healthy"
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_stats_start_at_zero(client):
+    assert client.get("/api/stats").get_json() == {"visitors": 0, "blog": 0, "downloads": 0}
+
+
+def test_unknown_counter_404(client):
+    assert client.get("/api/counters/nope").status_code == 404
+    assert client.post("/api/counters/nope").status_code == 404
+
+
+def test_visitor_deduped_per_day(client):
+    a, b = as_visitor("1.1.1.1"), as_visitor("2.2.2.2")
+    assert client.post("/api/counters/visitors", headers=a).get_json()["count"] == 1
+    r = client.post("/api/counters/visitors", headers=a).get_json()
+    assert r == {"name": "visitors", "count": 1, "counted": False}
+    assert client.post("/api/counters/visitors", headers=b).get_json()["count"] == 2
+    assert client.get("/api/counters/visitors").get_json()["count"] == 2
+
+
+def test_downloads_count_every_time(client):
+    h = as_visitor("1.1.1.1")
+    for i in range(1, 4):
+        assert client.post("/api/counters/downloads", headers=h).get_json()["count"] == i
+
+
+def test_reaction_toggle_is_idempotent(client):
+    h = as_visitor("9.9.9.9")
+    url = "/api/reactions/cloud-guy/heart"
+    assert client.post(url, headers=h).get_json()["count"] == 1
+    assert client.post(url, headers=h).get_json()["count"] == 1  # replay: no inflation
+    assert client.post(url, headers=as_visitor("8.8.8.8")).get_json()["count"] == 2
+
+    data = client.get("/api/reactions", headers=h).get_json()
+    assert data["counts"] == {"cloud-guy_heart": 2}
+    assert data["mine"] == ["cloud-guy_heart"]
+
+    assert client.delete(url, headers=h).get_json()["count"] == 1
+    assert client.delete(url, headers=h).get_json()["count"] == 1  # can't go below own vote
+    assert client.get("/api/reactions", headers=h).get_json()["mine"] == []
+
+
+def test_reaction_validation(client):
+    assert client.post("/api/reactions/cloud-guy/poop").status_code == 400
+    assert client.post("/api/reactions/BAD_ID!/heart").status_code == 400
+    assert client.post("/api/reactions/" + "a" * 80 + "/heart").status_code == 400
+
+
+def test_concurrent_increments_are_not_lost(app, tmp_path):
+    def hit(_):
+        with app.test_client() as c:
+            return c.post("/api/counters/downloads").status_code
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        assert all(code == 200 for code in pool.map(hit, range(50)))
+    assert app.test_client().get("/api/stats").get_json()["downloads"] == 50
+
+
+def test_legacy_v1_data_is_preserved(tmp_path):
+    """A database created by v1 of the app keeps its counts."""
+    path = str(tmp_path / "legacy.db")
+    conn = sqlite3.connect(path)
+    conn.executescript(
+        """
+        CREATE TABLE counters (id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL,
+            count INTEGER DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE interactions (id INTEGER PRIMARY KEY, post_id TEXT NOT NULL,
+            reaction_type TEXT NOT NULL, count INTEGER DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, UNIQUE(post_id, reaction_type));
+        INSERT INTO counters (name, count) VALUES ('visitor_count', 500), ('pdf_downloads', 7);
+        INSERT INTO interactions (post_id, reaction_type, count) VALUES ('home-lab', 'fire', 3);
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    client = main.create_app(path).test_client()
+    assert client.get("/api/stats").get_json() == {"visitors": 500, "blog": 0, "downloads": 7}
+    assert client.post("/api/counters/visitors").get_json()["count"] == 501
+    assert client.post("/api/reactions/home-lab/fire").get_json()["count"] == 4

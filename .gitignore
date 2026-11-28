@@ -33,7 +33,6 @@ gcp/gcp-key.json
 gcp/playbooks/vaults/secrets.yml
 
 # Docker
-.dockerignore
 docker-compose.override.yml
 
 # Database
@@ -50,3 +49,7 @@ docker-compose.override.yml
 tmp/
 *.tmp
 .tmp/
+
+# Local dev
+.dev-data/
+.venv/

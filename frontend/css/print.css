@@ -1,300 +1,54 @@
-/* Print/PDF Resume Styles - Traditional One-Page Format */
+/* Print / PDF styles for /resume — US Letter, ink-friendly, ATS-readable text. */
+@page { size: letter; margin: 0.5in 0.55in; }
 
-@page {
-  size: letter;
-  margin: 0.5in;
+:root, :root[data-theme] {
+  --bg: #fff; --bg-soft: #fff; --surface: #fff; --surface-2: #fff;
+  --text: #111827; --text-soft: #1f2937; --muted: #4b5563;
+  --border: #d1d5db; --border-strong: #9ca3af;
+  --accent: #0b5cad; --accent-2: #0b5cad; --success: #0b5cad; --warning: #6b7280;
+  color-scheme: light;
 }
 
-/* Reset everything for print */
-body.generating-pdf,
-body.generating-pdf * {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-  box-sizing: border-box !important;
-  background-color: #fff !important;
-  background-image: none !important;
-}
+html, body { background: #fff !important; font-size: 10pt; line-height: 1.45; }
+body { display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.no-print, .skip-link, .site-header, .site-footer, .resume-toolbar { display: none !important; }
+a { color: inherit !important; text-decoration: none !important; }
 
-body.generating-pdf {
-  background: #fff !important;
-  color: #000 !important;
-  font-size: 9pt !important;
-  line-height: 1.3 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100% !important;
-}
+.container { padding: 0 !important; max-width: none !important; }
+.doc { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
 
-/* Hide non-essential elements */
-body.generating-pdf .no-print,
-body.generating-pdf .header-gif,
-body.generating-pdf footer,
-body.generating-pdf button {
-  display: none !important;
-}
+.doc-header { display: block; padding-bottom: 8pt; border-bottom: 1.5pt solid var(--accent); }
+.doc-header h1 { font-size: 22pt; margin: 0; letter-spacing: -.02em; }
+.doc-title { font-size: 10.5pt; margin: 2pt 0 5pt; }
+.contact-list { font-size: 9pt; gap: 2pt 12pt; color: var(--text-soft); }
+.contact-list svg { width: 10pt; height: 10pt; }
 
-/* Make all animations visible */
-body.generating-pdf .fade-in,
-body.generating-pdf .slide-in-left,
-body.generating-pdf .slide-in-right,
-body.generating-pdf .scale-in {
-  opacity: 1 !important;
-  transform: none !important;
-}
+.doc-section { padding-top: 11pt; }
+.doc-section > h2 { font-size: 8.5pt; margin-bottom: 6pt; letter-spacing: .12em; }
+.doc-section > p { font-size: 9.6pt; }
 
-/* Container */
-body.generating-pdf #resume.container,
-body.generating-pdf #resume,
-body.generating-pdf .container,
-body.generating-pdf main {
-  max-width: 100% !important;
-  width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: #fff !important;
-}
+.doc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 2.05in; gap: 0 .3in; }
 
-/* Header - Name and Title */
-body.generating-pdf .resume-header {
-  display: block !important;
-  text-align: center !important;
-  border-bottom: 2px solid #2563eb !important;
-  padding-bottom: 6px !important;
-  margin-bottom: 6px !important;
-}
+.job { padding: 0 0 7pt; margin-bottom: 7pt; border-bottom: .5pt solid #e5e7eb; break-inside: avoid; }
+.job h3 { font-size: 10.5pt; }
+.job .org { font-size: 9.4pt; margin: 0 0 3pt; }
+.job .when { font-size: 8pt; }
+.job ul:not(.chips) { padding-left: 11pt; margin-bottom: 3pt; }
+.job li { font-size: 9.3pt; margin-bottom: 1.5pt; }
 
-body.generating-pdf .header-content {
-  display: block !important;
-}
+/* Chips print as compact inline text: "Intune · Entra ID · …" */
+.chips { display: block; }
+.chip { display: inline; padding: 0; border: 0; background: none !important; font-size: 8pt !important; color: var(--muted) !important; }
+.chip + .chip::before { content: " · "; }
+.job .chips { margin-top: 1pt; }
 
-body.generating-pdf .resume-header h1 {
-  font-size: 16pt !important;
-  font-weight: 700 !important;
-  margin: 0 0 2px 0 !important;
-  color: #000 !important;
-  letter-spacing: 0.5px !important;
-}
+.skill-group { margin-bottom: 6pt; break-inside: avoid; }
+.skill-group h3 { font-size: 9pt; margin-bottom: 1pt; }
+.skill-group .chip { font-family: var(--font-sans); font-size: 8.8pt !important; color: var(--text-soft) !important; }
 
-body.generating-pdf .resume-header .subtitle {
-  font-size: 10pt !important;
-  color: #2563eb !important;
-  margin: 0 !important;
-  font-weight: 600 !important;
-}
-
-/* Contact Bar - Single Line */
-body.generating-pdf .contact-bar {
-  display: flex !important;
-  justify-content: center !important;
-  flex-wrap: wrap !important;
-  gap: 3px 10px !important;
-  font-size: 8.5pt !important;
-  padding: 4px 0 !important;
-  margin-bottom: 8px !important;
-  border-bottom: 1px solid #ccc !important;
-  background: none !important;
-  color: #000 !important;
-}
-
-body.generating-pdf .contact-bar span {
-  color: #000 !important;
-}
-
-body.generating-pdf .contact-bar a {
-  color: #2563eb !important;
-  text-decoration: none !important;
-}
-
-body.generating-pdf .contact-bar .divider {
-  color: #000 !important;
-}
-
-/* Summary Section */
-body.generating-pdf .summary {
-  margin: 0 0 8px 0 !important;
-  padding: 0 !important;
-  background: none !important;
-  border: none !important;
-  border-radius: 0 !important;
-}
-
-body.generating-pdf .summary h2 {
-  font-size: 9pt !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  color: #2563eb !important;
-  border-bottom: 1px solid #2563eb !important;
-  padding-bottom: 2px !important;
-  margin: 0 0 3px 0 !important;
-  letter-spacing: 1px !important;
-}
-
-body.generating-pdf .summary p {
-  font-size: 8.5pt !important;
-  margin: 0 !important;
-  line-height: 1.3 !important;
-  color: #000 !important;
-}
-
-/* Two Column Grid */
-body.generating-pdf .resume-grid {
-  display: grid !important;
-  grid-template-columns: 66% 32% !important;
-  gap: 12px !important;
-  align-items: start !important;
-  width: 100% !important;
-}
-
-/* Section Headings */
-body.generating-pdf .main-col > h2,
-body.generating-pdf .sidebar > section > h2 {
-  font-size: 9pt !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  color: #2563eb !important;
-  border-bottom: 1px solid #2563eb !important;
-  padding-bottom: 2px !important;
-  margin: 0 0 4px 0 !important;
-  letter-spacing: 0.5px !important;
-}
-
-/* Experience Items - Clean Cards */
-body.generating-pdf .item {
-  background: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 0 6px 0 !important;
-  border-radius: 0 !important;
-}
-
-body.generating-pdf .item:hover {
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-body.generating-pdf .item-header {
-  margin-bottom: 1px !important;
-}
-
-body.generating-pdf .item-header h3 {
-  font-size: 9pt !important;
-  font-weight: 700 !important;
-  color: #000 !important;
-  margin: 0 !important;
-}
-
-body.generating-pdf .meta {
-  font-size: 7.5pt !important;
-  color: #000 !important;
-}
-
-body.generating-pdf .meta .dot {
-  color: #000 !important;
-}
-
-body.generating-pdf .item ul {
-  margin: 1px 0 2px 0 !important;
-  padding-left: 12px !important;
-}
-
-body.generating-pdf .item li {
-  font-size: 8pt !important;
-  margin-bottom: 0 !important;
-  line-height: 1.25 !important;
-  color: #000 !important;
-}
-
-body.generating-pdf .keywords {
-  font-size: 7pt !important;
-  color: #000 !important;
-  font-style: italic !important;
-  margin: 1px 0 0 0 !important;
-}
-
-/* Sidebar */
-body.generating-pdf .sidebar {
-  gap: 8px !important;
-}
-
-body.generating-pdf .sidebar section {
-  margin: 0 !important;
-}
-
-body.generating-pdf .sidebar .item {
-  background: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-/* Skills List */
-body.generating-pdf .skills {
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-body.generating-pdf .skills li {
-  font-size: 8pt !important;
-  padding: 2px 0 !important;
-  padding-left: 8px !important;
-  border: none !important;
-  line-height: 1.3 !important;
-  color: #000 !important;
-  margin-bottom: 2px !important;
-}
-
-body.generating-pdf .skills li strong {
-  color: #000 !important;
-  font-weight: 700 !important;
-}
-
-/* Education */
-body.generating-pdf .edu.item h3 {
-  font-size: 8.5pt !important;
-  margin-bottom: 0 !important;
-  color: #000 !important;
-  font-weight: 700 !important;
-}
-
-body.generating-pdf .edu.item .meta {
-  font-size: 7pt !important;
-  color: #000 !important;
-}
-
-body.generating-pdf .edu.item strong {
-  color: #000 !important;
-  font-weight: 700 !important;
-}
-
-/* Certifications */
-body.generating-pdf .certs-list {
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-body.generating-pdf .certs-list li {
-  font-size: 8pt !important;
-  padding: 1px 0 1px 14px !important;
-  border: none !important;
-  position: relative !important;
-  color: #000 !important;
-}
-
-body.generating-pdf .cert-complete::before {
-  content: "✓" !important;
-  color: #2563eb !important;
-  font-size: 7pt !important;
-  left: 0 !important;
-}
-
-body.generating-pdf .cert-progress::before {
-  content: "○" !important;
-  color: #f59e0b !important;
-  font-size: 7pt !important;
-  animation: none !important;
-  left: 0 !important;
-}
-
-body.generating-pdf .certs-list a {
-  color: #2563eb !important;
-  text-decoration: none !important;
-}
+.edu h3 { font-size: 9.6pt; }
+.edu p { font-size: 9pt; }
+.cert-list { gap: 3pt; }
+.cert-list li { font-size: 9pt; }
+.cert-list svg { width: 9pt; height: 9pt; margin-top: 2pt; }
+.cert-list .pending small { font-size: 7.5pt; }

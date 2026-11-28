@@ -1,52 +1,19 @@
-# Frontend — Resume Site
+# Frontend
 
-This folder contains the frontend for my Cloud Resume Challenge: a clean, US‑style resume built with semantic HTML and lightweight CSS (Pico.css). It’s responsive, dark‑mode aware, and prints to a single US Letter page.
+Static site served by Nginx. No build step, no third-party CDNs.
 
-## Structure
+| File | |
+| --- | --- |
+| `index.html` | Home: hero, about, experience timeline, skills, infrastructure (live API panel), certs, blog preview |
+| `resume.html` | Resume document; `css/print.css` controls print/PDF output |
+| `blog.html` | Blog posts with reactions |
+| `404.html` | Not-found page |
+| `css/site.css` | Design system (tokens, dark/light themes, components) |
+| `js/theme.js` | Sets the theme before first paint |
+| `js/app.js` | Theme toggle, nav, scroll reveal, counters, reactions, API status |
+| `img/icons.svg` | SVG icon sprite (`<svg><use href="/img/icons.svg#name"/></svg>`) |
+| `fonts/` | Inter + JetBrains Mono variable fonts (SIL OFL) |
 
-- `index.html` — Resume markup and sections
-- `css/styles.css` — Layout, theme tuning, and print/dark‑mode styles
-- `assets/` — Images or icons (optional)
-- `js/` — Placeholder for future interactivity (optional)
-
-## Sections
-
-- Contact — email, phone, location, and social links in a translucent info box
-- Summary — concise career overview
-- Experience — each role as a boxed item with bullets and meta
-- Projects — featured projects in the same boxed style
-- Skills — boxed list of core skills
-- Education — degree details in a boxed item
-- Certifications — certs listed in a boxed item
-
-## Design details
-
-- Two‑column on desktop (content + sidebar); single column on mobile
-- Boxed items for consistent scannability across all sections
-- Dark mode: translucent cards to avoid harsh white blocks
-- Print: US Letter, controlled page breaks, clean margins
-
-## View locally
-
-- Open `frontend/index.html` in your browser.
-- Use the "Download PDF" button to print or save as PDF.
-  - Paper size: US Letter
-  - Margins: Default
-  - Disable headers/footers for clean export
-
-## Next steps
-
-- Host on S3 behind CloudFront (HTTPS) with Route 53
-- Add serverless visitor counter (API Gateway + Lambda + DynamoDB)
-- Manage infra with Terraform (or AWS CDK)
-- CI/CD via GitHub Actions
-
-## Customize
-
-- Update placeholders (name, contact info, roles, bullets) in `index.html`.
-- Tweak spacing and colors in `css/styles.css`.
-- Add assets to `assets/` (keep them lightweight).
-
-## Notes
-
-Accessibility (semantic tags, headings, contrasts) and performance (minimal CSS/JS) are prioritized. Structured data (JSON‑LD Person) is included to help ATS/search parse the resume.
+When you change CSS/JS, bump the `?v=` query string in the HTML so Cloudflare and browsers fetch the
+new file. To add a blog post, copy an `<article class="card post">` block and give it a new
+lowercase `id` (`a-z`, `0-9`, `-`); use the same id in the reaction buttons' `data-post`.

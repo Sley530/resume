@@ -1,0 +1,4 @@
+# Only backend/api is copied into the image; keep the build context small.
+*
+!backend/api/
+backend/api/__pycache__

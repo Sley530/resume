@@ -1,225 +1,462 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Paul-Wesley Jeanty (Wesley) — IT Engineer</title>
-    <meta name="description" content="Paul-Wesley Jeanty - IT Engineer specializing in cloud administration, network support, and help desk operations" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paul-Wesley Jeanty — IT Engineer · Cloud, Endpoint &amp; Network</title>
+  <meta name="description" content="Paul-Wesley Jeanty (Wesley) is an IT Engineer in Colorado Springs specializing in Microsoft 365, Intune, Entra ID, networking and help desk operations.">
+  <link rel="canonical" href="https://wesleyjeantyresume.com/">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-    <!-- Pico.css -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
-    <!-- Custom styles -->
-    <link rel="stylesheet" href="./css/styles.css" />
-    <link rel="stylesheet" href="./css/home.css" />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paul-Wesley Jeanty — IT Engineer">
+  <meta property="og:description" content="Microsoft 365, Intune, Entra ID, networking and help desk. Resume, projects and blog.">
+  <meta property="og:url" content="https://wesleyjeantyresume.com/">
+  <meta property="og:image" content="https://wesleyjeantyresume.com/img/profile.jpg">
+  <meta name="twitter:card" content="summary">
 
-    <!-- Structured data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Paul-Wesley Jeanty",
-        "jobTitle": "IT Engineer",
-        "email": "mailto:jpwesley530@gmail.com",
-        "url": "https://your-portfolio-or-linkedin.example.com/",
-        "sameAs": [
-          "https://www.linkedin.com/in/sley530/",
-          "https://github.com/sley530"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Colorado Springs",
-          "addressRegion": "CO",
-          "addressCountry": "US"
-        }
-      }
-    </script>
-  </head>
-  <body>
-    <!-- Navigation -->
-    <nav class="home-nav">
-      <div class="nav-container">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="resume.html" class="nav-btn">View Resume</a></li>
-        </ul>
-      </div>
-      <div class="nav-visitor-count">
-        <svg class="visitor-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-        <span id="view-counter">0</span>
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=3">
+  <script src="/js/theme.js?v=3"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Paul-Wesley Jeanty",
+    "alternateName": "Wesley",
+    "jobTitle": "IT Engineer",
+    "url": "https://wesleyjeantyresume.com/",
+    "image": "https://wesleyjeantyresume.com/img/profile.jpg",
+    "email": "mailto:jpwesley530@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/sley530/", "https://github.com/sley530"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Colorado Springs", "addressRegion": "CO", "addressCountry": "US" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of the People" },
+    "knowsAbout": ["Microsoft 365", "Microsoft Intune", "Entra ID", "Exchange Online", "Networking", "Help Desk", "Docker", "Cloud Computing"]
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="Paul-Wesley Jeanty — home">
+        <span class="brand-mark">PJ</span>
+        <span class="brand-name">Wesley Jeanty</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#infrastructure">Infrastructure</a></li>
+        <li><a href="/blog">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="visit-pill" title="Unique visitors">
+          <svg aria-hidden="true"><use href="/img/icons.svg#eye"/></svg>
+          <span data-count="visitors">0</span><span class="visit-label">&nbsp;visitors</span>
+        </span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle light mode">
+          <svg class="icon-moon" aria-hidden="true"><use href="/img/icons.svg#moon"/></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="/img/icons.svg#sun"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="/resume">Resume</a>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg aria-hidden="true"><use href="/img/icons.svg#menu"/></svg>
+        </button>
       </div>
     </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-container">
-        <div class="hero-content">
-          <div class="hero-images">
-            <img
-              src="./Wes_image.jpg"
-              alt="Paul-Wesley Jeanty"
-              class="profile-image"
-            />
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero backdrop">
+      <div class="container hero-grid">
+        <div>
+          <span class="status"><span class="live-dot" aria-hidden="true"></span>Based in Colorado Springs, CO</span>
+          <h1>Paul-Wesley<br><span class="gradient-text">Jeanty</span></h1>
+          <p class="hero-role">IT Engineer · Cloud · Endpoint · Network</p>
+          <p class="lead">
+            I keep people productive and systems secure — administering Microsoft 365, Intune and Entra ID,
+            troubleshooting networks, and automating the boring parts with scripts and containers.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="/resume">
+              View resume
+              <svg aria-hidden="true"><use href="/img/icons.svg#arrow-right"/></svg>
+            </a>
+            <a class="btn" href="mailto:jpwesley530@gmail.com">
+              <svg aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>
+              Get in touch
+            </a>
           </div>
-          <div class="hero-text">
-            <p class="hero-greeting">Hello <span class="wave">👋</span>, I'm</p>
-            <h1 class="hero-name">Paul-Wesley Jeanty</h1>
-            <p class="hero-title">IT Engineer</p>
-            <p class="hero-tagline">Building bridges between technology and people</p>
-            <div class="hero-cta">
-              <a href="resume.html" class="btn btn-primary">View My Resume</a>
-              <a href="mailto:jpwesley530@gmail.com" class="btn btn-secondary">Get In Touch</a>
-            </div>
-            <div class="hero-social">
-              <a href="https://www.linkedin.com/in/sley530/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              </a>
-              <a href="https://github.com/sley530" target="_blank" rel="noreferrer" aria-label="GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              </a>
-            </div>
+          <div class="socials">
+            <a class="icon-btn" href="https://www.linkedin.com/in/sley530/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg aria-hidden="true"><use href="/img/icons.svg#linkedin"/></svg>
+            </a>
+            <a class="icon-btn" href="https://github.com/sley530" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg aria-hidden="true"><use href="/img/icons.svg#github"/></svg>
+            </a>
+            <a class="icon-btn" href="mailto:jpwesley530@gmail.com" aria-label="Email">
+              <svg aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>
+            </a>
           </div>
+        </div>
+
+        <div class="portrait">
+          <div class="portrait-frame">
+            <picture>
+              <source srcset="/img/profile.webp" type="image/webp">
+              <img src="/img/profile.jpg" width="640" height="800" alt="Portrait of Paul-Wesley Jeanty" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="float-chip two">
+            <svg aria-hidden="true"><use href="/img/icons.svg#shield"/></svg>
+            <span>Intune · Entra ID<small>identity &amp; endpoints</small></span>
+          </div>
+          <div class="float-chip one">
+            <svg aria-hidden="true"><use href="/img/icons.svg#server"/></svg>
+            <span>Self-hosted<small>Synology · Docker</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats reveal" role="list">
+          <div class="stat" role="listitem"><span class="stat-value">4+</span><span class="stat-label">Years in IT support</span></div>
+          <div class="stat" role="listitem"><span class="stat-value">30k+</span><span class="stat-label">Tickets resolved</span></div>
+          <div class="stat" role="listitem"><span class="stat-value">97.9%</span><span class="stat-label">Uptime achieved</span></div>
+          <div class="stat" role="listitem"><span class="stat-value">95%</span><span class="stat-label">First-contact resolution</span></div>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-      <div class="section-container">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p class="about-intro">
-              Results-driven IT Engineer with <strong>4+ years of experience</strong> delivering exceptional technical support across cloud administration, network troubleshooting, and help desk operations.
-            </p>
-            <p>
-              I have a proven track record of reducing system downtime and enhancing operational efficiency through innovative IT solutions. My expertise spans Microsoft 365 administration, endpoint management, and cross-platform support.
-            </p>
-            <p>
-              I'm committed to compliance, security, and creating seamless user experiences. Whether it's troubleshooting complex network issues or implementing cloud solutions, I bring dedication and problem-solving skills to every challenge.
-            </p>
-            <div class="about-stats">
-              <div class="stat">
-                <span class="stat-number">4+</span>
-                <span class="stat-label">Years Experience</span>
-              </div>
-              <div class="stat">
-                <span class="stat-number">97.9%</span>
-                <span class="stat-label">Uptime Achieved</span>
-              </div>
-              <div class="stat">
-                <span class="stat-number">30k+</span>
-                <span class="stat-label">Tickets Resolved</span>
-              </div>
-            </div>
-          </div>
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <span class="eyebrow">About</span>
+          <h2>Bridging technology and the people who use it.</h2>
+          <p class="lead">
+            I'm a results-driven IT Engineer with <strong>4+ years</strong> of hands-on experience across
+            cloud administration, network troubleshooting and help desk operations.
+          </p>
+          <p>
+            My day-to-day lives in the Microsoft cloud: enrolling and securing devices with Intune, managing identities
+            and access in Entra ID, and keeping Exchange Online and Microsoft 365 running smoothly. I've
+            also pulled cable, configured switches and access points, and traced packets in Wireshark to find the one
+            misbehaving device on the network.
+          </p>
+          <p>
+            Outside of work I build things — like this site, which I containerized and self-host on my own NAS behind
+            a Cloudflare Tunnel. I care about security, good documentation, and making sure users walk away happier
+            than when they opened the ticket.
+          </p>
         </div>
+        <ul class="card facts reveal" aria-label="Quick facts">
+          <li><svg aria-hidden="true"><use href="/img/icons.svg#briefcase"/></svg><div><strong>IT Support (Contractor)</strong><span>Gloo360 · current</span></div></li>
+          <li><svg aria-hidden="true"><use href="/img/icons.svg#graduation"/></svg><div><strong>B.S. Computer Science</strong><span>University of the People</span></div></li>
+          <li><svg aria-hidden="true"><use href="/img/icons.svg#map-pin"/></svg><div><strong>Colorado Springs, CO</strong><span>Mountain Time (MT)</span></div></li>
+          <li><svg aria-hidden="true"><use href="/img/icons.svg#server"/></svg><div><strong>Cloud Resume Challenge</strong><span>GCP → self-hosted on Synology</span></div></li>
+        </ul>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
-      <div class="section-container">
-        <h2 class="section-title">What I Do</h2>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <div class="skill-icon">☁️</div>
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Experience</span>
+          <h2>Where I've worked</h2>
+          <p>From supporting classrooms in Haiti to administering cloud tenants in Colorado.</p>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item current reveal">
+            <article class="card tl-card">
+              <div class="tl-top">
+                <h3>IT Support (Contractor) <span class="tl-org">· Gloo360</span></h3>
+                <span class="tl-date">Nov 2025 — Present</span>
+              </div>
+              <p>End-user support via Freshservice and Atera; administering Intune, Exchange, Microsoft 365 and Entra ID for a client tenant; writing KB articles and runbooks.</p>
+              <ul class="chips"><li class="chip">Intune</li><li class="chip">Entra ID</li><li class="chip">Exchange</li><li class="chip">Freshservice</li><li class="chip">Atera</li></ul>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <article class="card tl-card">
+              <div class="tl-top">
+                <h3>Cloud Admin &amp; Support Specialist <span class="tl-org">· eMi</span></h3>
+                <span class="tl-date">Oct 2024 — Nov 2025</span>
+              </div>
+              <p>Managed device compliance with Intune, identity and security in Entra ID, Exchange Online and Microsoft 365; automated admin tasks with scripts.</p>
+              <ul class="chips"><li class="chip">Microsoft 365</li><li class="chip">Intune</li><li class="chip">Entra ID</li><li class="chip">PowerShell</li></ul>
+            </article>
+          </li>
+          <li class="tl-item current reveal">
+            <article class="card tl-card">
+              <div class="tl-top">
+                <h3>IT Network &amp; Help Desk Support <span class="tl-org">· Rocky Mountain Calvary (Volunteer)</span></h3>
+                <span class="tl-date">Aug 2024 — Present</span>
+              </div>
+              <p>Diagnose connectivity issues with Wireshark, configure switches, run and maintain network cabling, and support staff.</p>
+              <ul class="chips"><li class="chip">Wireshark</li><li class="chip">Switching</li><li class="chip">Cabling</li></ul>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <article class="card tl-card">
+              <div class="tl-top">
+                <h3>Network &amp; Help Desk Technician <span class="tl-org">· Institution Chrétienne La Semence</span></h3>
+                <span class="tl-date">Apr 2023 — Jun 2024</span>
+              </div>
+              <p>Resolved 95% of issues on first contact, trained staff, managed hardware inventory, and deployed access points, switches and routers.</p>
+              <ul class="chips"><li class="chip">Help Desk</li><li class="chip">Wi-Fi</li><li class="chip">Routing</li><li class="chip">Training</li></ul>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <article class="card tl-card">
+              <div class="tl-top">
+                <h3>IT Support Technician <span class="tl-org">· École Secours d'en Haut</span></h3>
+                <span class="tl-date">May 2022 — Jun 2024</span>
+              </div>
+              <p>Supported users, managed software deployments and updates, and extended the school's network infrastructure.</p>
+              <ul class="chips"><li class="chip">Desktop Support</li><li class="chip">Networking</li></ul>
+            </article>
+          </li>
+        </ol>
+        <a class="btn reveal more-link" href="/resume">Full resume <svg aria-hidden="true"><use href="/img/icons.svg#arrow-right"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Skills</span>
+          <h2>What I do</h2>
+          <p>A generalist toolkit with depth in the Microsoft cloud and endpoint management.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#cloud"/></svg></div>
             <h3>Cloud Administration</h3>
-            <p>Microsoft 365, Azure AD, Google Workspace management and optimization</p>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">🌐</div>
-            <h3>Network Support</h3>
-            <p>TCP/IP, DNS, VPN configuration, firewall management, and troubleshooting</p>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">🖥️</div>
-            <h3>Help Desk Operations</h3>
-            <p>Tier 1-3 support, ticketing systems, remote assistance, user training</p>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">🔒</div>
-            <h3>Security & Compliance</h3>
-            <p>Endpoint security, access management, data protection, risk assessment</p>
-          </div>
-          <div class="skill-card">
-            <div class="skill-icon">💻</div>
+            <p>Microsoft 365 tenants, Exchange Online, Google Workspace, licensing and lifecycle.</p>
+            <ul class="chips"><li class="chip">M365</li><li class="chip">Exchange</li><li class="chip">Azure</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#laptop"/></svg></div>
             <h3>Endpoint Management</h3>
-            <p>Windows, macOS, iOS device deployment, MDM, software distribution</p>
+            <p>Windows, macOS and iOS enrollment, compliance policies, app deployment and MDM.</p>
+            <ul class="chips"><li class="chip">Intune</li><li class="chip">MDM</li><li class="chip">iOS</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#lock"/></svg></div>
+            <h3>Identity &amp; Security</h3>
+            <p>User and group management, access control, endpoint protection and compliance.</p>
+            <ul class="chips"><li class="chip">Entra ID</li><li class="chip">Defender XDR</li><li class="chip">Purview</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#network"/></svg></div>
+            <h3>Networking</h3>
+            <p>TCP/IP, DNS, VPN, switch and AP configuration, cabling and packet analysis.</p>
+            <ul class="chips"><li class="chip">Wireshark</li><li class="chip">Switching</li><li class="chip">DNS</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#headset"/></svg></div>
+            <h3>Help Desk Operations</h3>
+            <p>Tier 1–3 support, ticket triage, remote assistance, documentation and user training.</p>
+            <ul class="chips"><li class="chip">Freshservice</li><li class="chip">Atera</li><li class="chip">KB</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#box"/></svg></div>
+            <h3>DevOps &amp; Self-hosting</h3>
+            <p>Containers, reverse proxies, CI/CD and infrastructure as code for repeatable deploys.</p>
+            <ul class="chips"><li class="chip">Docker</li><li class="chip">Nginx</li><li class="chip">Terraform</li><li class="chip">Git</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#code"/></svg></div>
+            <h3>Scripting &amp; Automation</h3>
+            <p>Automating admin tasks and reports instead of clicking through portals.</p>
+            <ul class="chips"><li class="chip">PowerShell</li><li class="chip">Python</li><li class="chip">Bash</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#server"/></svg></div>
+            <h3>Systems Administration</h3>
+            <p>Active Directory, Group Policy, Windows and Linux servers, backups and patching.</p>
+            <ul class="chips"><li class="chip">AD</li><li class="chip">GPO</li><li class="chip">Linux</li></ul>
+          </article>
+          <article class="card hoverable skill-card reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#sparkles"/></svg></div>
+            <h3>AI-assisted IT</h3>
+            <p>Using AI tools to speed up troubleshooting, documentation and scripting.</p>
+            <ul class="chips"><li class="chip">Prompting</li><li class="chip">Automation</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INFRASTRUCTURE ================= -->
+    <section class="section" id="infrastructure">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cloud Resume Challenge</span>
+          <h2>How this site runs</h2>
+          <p>
+            Originally built on Google Cloud, now self-hosted on my Synology NAS. Every request below travels
+            this path — and the numbers in this panel are live.
+          </p>
+        </div>
+
+        <div class="arch reveal">
+          <div class="card arch-node">
+            <span class="arch-tag">01</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#users"/></svg></div>
+            <h3>You</h3>
+            <p>HTTPS request to wesleyjeantyresume.com</p>
           </div>
-          <div class="skill-card">
-            <div class="skill-icon">🛠️</div>
-            <h3>System Administration</h3>
-            <p>Active Directory, Group Policy, server maintenance, backup solutions</p>
+          <div class="card arch-node">
+            <span class="arch-tag">02</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#cloud"/></svg></div>
+            <h3>Cloudflare</h3>
+            <p>DNS, TLS, CDN &amp; WAF. Zero-trust tunnel — no open ports.</p>
           </div>
-          <div class="skill-card">
-            <div class="skill-icon">⚙️</div>
-            <h3>DevOps</h3>
-            <p>CI/CD pipelines, Docker, Terraform, Git, automation, infrastructure as code</p>
+          <div class="card arch-node">
+            <span class="arch-tag">03</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#globe"/></svg></div>
+            <h3>Nginx</h3>
+            <p>Static site, security headers, rate-limited API proxy.</p>
           </div>
-          <div class="skill-card">
-            <div class="skill-icon">🤖</div>
-            <h3>AI & Machine Learning</h3>
-            <p>AI tools integration, prompt engineering, automation with AI, data analysis</p>
+          <div class="card arch-node">
+            <span class="arch-tag">04</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#code"/></svg></div>
+            <h3>Flask API</h3>
+            <p>Gunicorn, non-root container, privacy-preserving counters.</p>
           </div>
-          <div class="skill-card">
-            <div class="skill-icon">👨‍💻</div>
-            <h3>Coding & Scripting</h3>
-            <p>Python, JavaScript, Bash, PowerShell, HTML/CSS, automation scripts</p>
+          <div class="card arch-node">
+            <span class="arch-tag">05</span>
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#database"/></svg></div>
+            <h3>SQLite</h3>
+            <p>WAL mode on a persistent Docker volume on the NAS.</p>
+          </div>
+        </div>
+
+        <div class="live-panel reveal" aria-live="polite">
+          <div class="card"><span class="k"><span class="live-dot" data-api-dot aria-hidden="true"></span>API status</span><span class="v" data-api-status>Checking…</span></div>
+          <div class="card"><span class="k">Round-trip</span><span class="v mono" data-api-latency>—</span></div>
+          <div class="card"><span class="k">Unique visitors</span><span class="v" data-count="visitors">—</span></div>
+          <div class="card"><span class="k">Resume downloads</span><span class="v" data-count="downloads">—</span></div>
+        </div>
+
+        <ul class="chips stack-list reveal" aria-label="Tech stack">
+          <li class="chip chip-accent">Synology DS925+</li><li class="chip">Docker Compose</li><li class="chip">Cloudflare Tunnel</li>
+          <li class="chip">Nginx</li><li class="chip">Python · Flask</li><li class="chip">SQLite</li><li class="chip">Vanilla JS</li>
+          <li class="chip">pytest</li><li class="chip">GitHub Actions</li>
+          <li class="chip"><a href="https://github.com/sley530/resume" target="_blank" rel="noopener noreferrer">View source ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Learning</span>
+          <h2>Certifications</h2>
+          <p>Completed credentials, plus what I'm studying for next.</p>
+        </div>
+        <div class="grid-3">
+          <a class="card cert reveal" href="/Certs/Data%20Science%20Certificate.pdf" target="_blank" rel="noopener">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#award"/></svg></div>
+            <div><h3>Data Science</h3><p>Completed · view PDF</p></div>
+            <svg class="arrow" aria-hidden="true"><use href="/img/icons.svg#arrow-up-right"/></svg>
+          </a>
+          <a class="card cert reveal" href="/Certs/Ethical%20Hacker.pdf" target="_blank" rel="noopener">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#award"/></svg></div>
+            <div><h3>Ethical Hacker</h3><p>Completed · view PDF</p></div>
+            <svg class="arrow" aria-hidden="true"><use href="/img/icons.svg#arrow-up-right"/></svg>
+          </a>
+          <a class="card cert reveal" href="/Certs/Intro%20Cybersecurity.pdf" target="_blank" rel="noopener">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#award"/></svg></div>
+            <div><h3>Intro to Cybersecurity</h3><p>Completed · view PDF</p></div>
+            <svg class="arrow" aria-hidden="true"><use href="/img/icons.svg#arrow-up-right"/></svg>
+          </a>
+          <div class="card cert in-progress reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#clock"/></svg></div>
+            <div><h3>AWS Cloud Practitioner</h3><p>In progress</p></div>
+          </div>
+          <div class="card cert in-progress reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#clock"/></svg></div>
+            <div><h3>Azure Fundamentals (AZ-900)</h3><p>In progress</p></div>
+          </div>
+          <div class="card cert in-progress reveal">
+            <div class="icon-tile"><svg aria-hidden="true"><use href="/img/icons.svg#clock"/></svg></div>
+            <div><h3>Google Cloud Digital Leader</h3><p>In progress</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-      <div class="section-container">
-        <h2>Ready to Connect?</h2>
-        <p>Check out my full resume or get in touch to discuss opportunities</p>
-        <div class="cta-buttons">
-          <a href="resume.html" class="btn btn-primary btn-large">View Full Resume</a>
-          <a href="mailto:jpwesley530@gmail.com" class="btn btn-secondary btn-large">Contact Me</a>
+    <!-- ================= BLOG PREVIEW ================= -->
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Blog</span>
+          <h2>Stories from the help desk</h2>
+          <p>Lessons, mishaps and the occasional monitor that was simply turned off.</p>
+        </div>
+        <div class="grid-3">
+          <a class="card post-card reveal" href="/blog#cloud-guy">
+            <div class="meta"><time datetime="2026-01-15">Jan 15, 2026</time><span>1 min read</span></div>
+            <h3>The Day I Accidentally Became the "Cloud Guy"</h3>
+            <p>"Can you just move this one thing to the cloud?" Famous last words.</p>
+            <ul class="chips"><li class="chip">#Cloud</li><li class="chip">#Career</li></ul>
+          </a>
+          <a class="card post-card reveal" href="/blog#monitor-fix">
+            <div class="meta"><time datetime="2025-12-28">Dec 28, 2025</time><span>30 sec read</span></div>
+            <h3>That Time I Fixed a "Broken" Computer by Turning On the Monitor</h3>
+            <p>"MY COMPUTER IS DEAD!" It was not dead.</p>
+            <ul class="chips"><li class="chip">#HelpDesk</li><li class="chip">#TrueStories</li></ul>
+          </a>
+          <a class="card post-card reveal" href="/blog#home-lab">
+            <div class="meta"><time datetime="2025-10-05">Oct 5, 2025</time><span>30 sec read</span></div>
+            <h3>Building My Home Lab: Ambition vs. Reality</h3>
+            <p>Kubernetes, VMs, full CI/CD… or maybe just Pi-hole first.</p>
+            <ul class="chips"><li class="chip">#HomeLab</li><li class="chip">#Projects</li></ul>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="home-footer">
-      <div class="footer-container">
-        <p>&copy; 2026 Paul-Wesley Jeanty. All rights reserved.</p>
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/sley530/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          </a>
-          <a href="https://github.com/sley530" target="_blank" rel="noreferrer" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
-          <a href="mailto:jpwesley530@gmail.com" aria-label="Email">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
-          </a>
+    <!-- ================= CTA ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="cta reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's work together.</h2>
+          <p>Looking for someone to keep your users happy and your tenant secure? I'd love to hear from you.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="mailto:jpwesley530@gmail.com">
+              <svg aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>
+              jpwesley530@gmail.com
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/sley530/" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="/img/icons.svg#linkedin"/></svg>
+              Connect on LinkedIn
+            </a>
+          </div>
         </div>
       </div>
-    </footer>
+    </section>
+  </main>
 
-    <!-- Scroll animations -->
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('animate-in');
-            }
-          });
-        }, { threshold: 0.1 });
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> Paul-Wesley Jeanty</p>
+      <p class="footer-meta"><span class="live-dot" aria-hidden="true"></span>Self-hosted on Synology · served via Cloudflare</p>
+    </div>
+  </footer>
 
-        document.querySelectorAll('.skill-card, .about-content, .stat, .section-title').forEach(el => {
-          el.classList.add('animate-on-scroll');
-          observer.observe(el);
-        });
-      });
-    </script>
-    <script src="./js/counters.js?v=2"></script>
-  </body>
+  <script src="/js/app.js?v=3" defer></script>
+</body>
 </html>

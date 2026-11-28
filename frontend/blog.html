@@ -1,343 +1,191 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blog — Wesley's Tech Adventures</title>
-    <meta name="description" content="Personal blog about my journey in tech - stories, lessons, and adventures from Paul-Wesley Jeanty" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Wesley's Tech Adventures</title>
+  <meta name="description" content="Stories, lessons and adventures from the help desk and beyond, by Paul-Wesley Jeanty.">
+  <link rel="canonical" href="https://wesleyjeantyresume.com/blog">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="blog">
+  <meta property="og:title" content="Wesley's Tech Adventures">
+  <meta property="og:url" content="https://wesleyjeantyresume.com/blog">
 
-    <!-- Pico.css -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
-    <!-- Custom styles -->
-    <link rel="stylesheet" href="./css/styles.css" />
-    <link rel="stylesheet" href="./css/blog.css" />
-  </head>
-  <body>
-    <!-- Navigation -->
-    <nav class="blog-nav">
-      <div class="blog-nav-container">
-        <ul class="blog-nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="index.html#skills">Skills</a></li>
-          <li><a href="blog.html" class="active">Blog</a></li>
-          <li><a href="resume.html">Resume</a></li>
-        </ul>
-      </div>
-      <div class="nav-visitor-count blog-counter-badge">
-        <svg class="visitor-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-        <span id="blog-view-counter">0</span>
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=3">
+  <script src="/js/theme.js?v=3"></script>
+</head>
+<body data-page="blog">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="Paul-Wesley Jeanty — home">
+        <span class="brand-mark">PJ</span>
+        <span class="brand-name">Wesley Jeanty</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#experience">Experience</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/blog" aria-current="page">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="visit-pill" title="Blog readers">
+          <svg aria-hidden="true"><use href="/img/icons.svg#book"/></svg>
+          <span data-count="blog">0</span><span class="visit-label">&nbsp;readers</span>
+        </span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle light mode">
+          <svg class="icon-moon" aria-hidden="true"><use href="/img/icons.svg#moon"/></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="/img/icons.svg#sun"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="/resume">Resume</a>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+          <svg aria-hidden="true"><use href="/img/icons.svg#menu"/></svg>
+        </button>
       </div>
     </nav>
+  </header>
 
-    <!-- Blog Header -->
-    <section class="blog-hero">
-      <div class="blog-hero-content">
-        <h1 class="blog-title">Wesley's Tech Adventures 🚀</h1>
-        <p class="blog-subtitle">Stories, lessons, and random thoughts from my journey in tech</p>
+  <main id="main">
+    <section class="blog-hero backdrop">
+      <div class="container">
+        <span class="eyebrow">Blog</span>
+        <h1>Wesley's Tech <span class="gradient-text">Adventures</span></h1>
+        <p>Stories, lessons and random thoughts from my journey in IT — mostly true, occasionally embarrassing.</p>
       </div>
     </section>
 
-    <!-- Blog Posts -->
-    <main class="blog-container">
-
-      <!-- Featured Post -->
-      <article class="blog-post featured" data-post-id="cloud-guy">
-        <div class="post-badge">✨ Latest</div>
-        <h2 class="post-title">The Day I Accidentally Became the "Cloud Guy"</h2>
-        <div class="post-meta">
-          <span class="post-date">📅 January 15, 2026</span>
-          <span class="post-read-time">☕ 1 min read</span>
+    <div class="container">
+      <article class="card post featured reveal" id="cloud-guy">
+        <span class="chip chip-accent">Latest</span>
+        <div class="meta featured-meta"><time datetime="2026-01-15">January 15, 2026</time><span>1 min read</span></div>
+        <h2>The Day I Accidentally Became the "Cloud Guy"</h2>
+        <p>It all started when my manager said, "Hey Wesley, can you just move this one thing to the cloud?" Famous last words. Three months later, I was knee-deep in Azure documentation, had memorized more acronyms than I thought existed (IaaS, PaaS, SaaS, AaaS… okay, I made that last one up), and somehow became the go-to person for anything cloud-related.</p>
+        <p>The truth is, I never planned to specialize in cloud infrastructure. I was happily troubleshooting network issues and resetting passwords (the true backbone of IT, don't @ me). But here's what I've learned: sometimes the best career moves happen when you say "yes" to the weird requests.</p>
+        <blockquote>"The cloud is just someone else's computer" — every IT person ever, usually while crying</blockquote>
+        <ul class="chips"><li class="chip">#Cloud</li><li class="chip">#Azure</li><li class="chip">#Career</li></ul>
+        <div class="reactions" aria-label="Reactions">
+          <button class="reaction" type="button" data-post="cloud-guy" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="cloud-guy" data-type="thumbsup" aria-pressed="false" aria-label="Like"><span class="emoji" aria-hidden="true">👍</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="cloud-guy" data-type="fire" aria-pressed="false" aria-label="Fire"><span class="emoji" aria-hidden="true">🔥</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="cloud-guy" data-type="laugh" aria-pressed="false" aria-label="Funny"><span class="emoji" aria-hidden="true">😂</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="cloud-guy" data-type="clap" aria-pressed="false" aria-label="Applause"><span class="emoji" aria-hidden="true">👏</span><span class="count">0</span></button>
         </div>
-        <p class="post-excerpt">
-          It all started when my manager said, "Hey Wesley, can you just move this one thing to the cloud?"
-          Famous last words. Three months later, I was knee-deep in Azure documentation, had memorized
-          more acronyms than I thought existed (IaaS, PaaS, SaaS, AaaS... okay I made that last one up),
-          and somehow became the go-to person for anything cloud-related.
-        </p>
-        <p>
-          The truth is, I never planned to specialize in cloud infrastructure. I was happily troubleshooting
-          network issues and resetting passwords (the true backbone of IT, don't @ me). But here's what
-          I've learned: sometimes the best career moves happen when you say "yes" to the weird requests.
-        </p>
-        <blockquote class="post-quote">
-          "The cloud is just someone else's computer" — every IT person ever, usually while crying
-        </blockquote>
-        <div class="post-interactions">
-          <button class="interaction-btn" data-post-id="cloud-guy" data-type="heart">
-            <span class="interaction-icon">❤️</span>
-            <span class="interaction-count">0</span>
-          </button>
-          <button class="interaction-btn" data-post-id="cloud-guy" data-type="thumbsup">
-            <span class="interaction-icon">👍</span>
-            <span class="interaction-count">0</span>
-          </button>
-          <button class="interaction-btn" data-post-id="cloud-guy" data-type="fire">
-            <span class="interaction-icon">🔥</span>
-            <span class="interaction-count">0</span>
-          </button>
-          <button class="interaction-btn" data-post-id="cloud-guy" data-type="laugh">
-            <span class="interaction-icon">😂</span>
-            <span class="interaction-count">0</span>
-          </button>
-          <button class="interaction-btn" data-post-id="cloud-guy" data-type="clap">
-            <span class="interaction-icon">👏</span>
-            <span class="interaction-count">0</span>
-          </button>
-        </div>
-        <a href="#stories-grid" class="read-more">Read more stories ↓</a>
       </article>
 
-      <!-- Post Grid -->
-      <div id="stories-grid" class="posts-grid">
+      <div class="posts-grid">
+      <article class="card post reveal" id="monitor-fix">
+        <div class="meta"><time datetime="2025-12-28">December 28, 2025</time><span>30 sec read</span></div>
+        <h2>That Time I Fixed a "Broken" Computer by Turning On the Monitor</h2>
+        <p>A user called in absolute panic. "MY COMPUTER IS DEAD! EVERYTHING IS GONE!" I rushed over, heart pounding, ready to perform data recovery surgery. The monitor was off. That's it. The monitor was just… off.</p>
+        <p>After a moment of silence that felt like an eternity, I calmly pressed the power button on the monitor. The user looked at me like I was a wizard. I nodded sagely and walked away, leaving them to contemplate the mysteries of technology.</p>
+        <ul class="chips"><li class="chip">#HelpDesk</li><li class="chip">#TrueStories</li><li class="chip">#ITLife</li></ul>
+        <div class="reactions" aria-label="Reactions">
+          <button class="reaction" type="button" data-post="monitor-fix" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="monitor-fix" data-type="thumbsup" aria-pressed="false" aria-label="Like"><span class="emoji" aria-hidden="true">👍</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="monitor-fix" data-type="laugh" aria-pressed="false" aria-label="Funny"><span class="emoji" aria-hidden="true">😂</span><span class="count">0</span></button>
+        </div>
+      </article>
 
-        <article class="blog-post" data-post-id="monitor-fix">
-          <div class="post-emoji">🔥</div>
-          <h2 class="post-title">That Time I Fixed a "Broken" Computer by Turning On the Monitor</h2>
-          <div class="post-meta">
-            <span class="post-date">📅 December 28, 2025</span>
-            <span class="post-read-time">☕ 30 sec read</span>
-          </div>
-          <p class="post-excerpt">
-            A user called in absolute panic. "MY COMPUTER IS DEAD! EVERYTHING IS GONE!"
-            I rushed over, heart pounding, ready to perform data recovery surgery.
-            The monitor was off. That's it. The monitor was just... off.
-          </p>
-          <p>
-            After a moment of silence that felt like eternity, I calmly pressed the power button on the monitor.
-            The user looked at me like I was a wizard. I nodded sagely and walked away,
-            leaving them to contemplate the mysteries of technology.
-          </p>
-          <div class="post-interactions">
-            <button class="interaction-btn" data-post-id="monitor-fix" data-type="heart">
-              <span class="interaction-icon">❤️</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="monitor-fix" data-type="thumbsup">
-              <span class="interaction-icon">👍</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="monitor-fix" data-type="laugh">
-              <span class="interaction-icon">😂</span>
-              <span class="interaction-count">0</span>
-            </button>
-          </div>
-          <div class="post-tags">
-            <span class="tag">#HelpDesk</span>
-            <span class="tag">#TrueStories</span>
-            <span class="tag">#ITLife</span>
-          </div>
-        </article>
+      <article class="card post reveal" id="cert-journey">
+        <div class="meta"><time datetime="2025-11-10">November 10, 2025</time><span>45 sec read</span></div>
+        <h2>My Certification Journey: A Love-Hate Relationship</h2>
+        <p>Let me tell you about the time I spent three months studying for a certification, convinced I was going to fail spectacularly, only to pass with flying colors. Then I spent the next week forgetting everything I learned. Classic.</p>
+        <p>The secret nobody tells you about certifications: it's not about memorizing everything. It's about knowing enough to search for the right thing when you need it. The cert just proves you know what questions to ask.</p>
+        <ul class="chips"><li class="chip">#Certifications</li><li class="chip">#Learning</li><li class="chip">#CareerGrowth</li></ul>
+        <div class="reactions" aria-label="Reactions">
+          <button class="reaction" type="button" data-post="cert-journey" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="cert-journey" data-type="thumbsup" aria-pressed="false" aria-label="Like"><span class="emoji" aria-hidden="true">👍</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="cert-journey" data-type="clap" aria-pressed="false" aria-label="Applause"><span class="emoji" aria-hidden="true">👏</span><span class="count">0</span></button>
+        </div>
+      </article>
 
-        <article class="blog-post" data-post-id="cert-journey">
-          <div class="post-emoji">📚</div>
-          <h2 class="post-title">My Certification Journey: A Love-Hate Relationship</h2>
-          <div class="post-meta">
-            <span class="post-date">📅 November 10, 2025</span>
-            <span class="post-read-time">☕ 45 sec read</span>
-          </div>
-          <p class="post-excerpt">
-            Let me tell you about the time I spent 3 months studying for a certification,
-            convinced I was going to fail spectacularly, only to pass with flying colors.
-            Then spent the next week forgetting everything I learned. Classic.
-          </p>
-          <p>
-            The secret nobody tells you about certifications: it's not about memorizing everything.
-            It's about knowing enough to Google the right thing when you need it.
-            The cert just proves you know what questions to ask.
-          </p>
-          <div class="post-interactions">
-            <button class="interaction-btn" data-post-id="cert-journey" data-type="heart">
-              <span class="interaction-icon">❤️</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="cert-journey" data-type="thumbsup">
-              <span class="interaction-icon">👍</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="cert-journey" data-type="clap">
-              <span class="interaction-icon">👏</span>
-              <span class="interaction-count">0</span>
-            </button>
-          </div>
-          <div class="post-tags">
-            <span class="tag">#Certifications</span>
-            <span class="tag">#Learning</span>
-            <span class="tag">#CareerGrowth</span>
-          </div>
-        </article>
+      <article class="card post reveal" id="home-lab">
+        <div class="meta"><time datetime="2025-10-05">October 5, 2025</time><span>30 sec read</span></div>
+        <h2>Building My Home Lab: A Story of Ambition vs. Reality</h2>
+        <p><strong>Phase 1:</strong> "I'm going to build an amazing home lab with Kubernetes, multiple VMs, and a fully automated CI/CD pipeline!"</p>
+        <p><strong>Phase 2:</strong> <em>stares at a pile of Raspberry Pis gathering dust</em></p>
+        <p><strong>Phase 3:</strong> "Okay, maybe I'll just set up Pi-hole first…"</p>
+        <ul class="chips"><li class="chip">#HomeLab</li><li class="chip">#Projects</li><li class="chip">#RaspberryPi</li></ul>
+        <div class="reactions" aria-label="Reactions">
+          <button class="reaction" type="button" data-post="home-lab" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="home-lab" data-type="thumbsup" aria-pressed="false" aria-label="Like"><span class="emoji" aria-hidden="true">👍</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="home-lab" data-type="laugh" aria-pressed="false" aria-label="Funny"><span class="emoji" aria-hidden="true">😂</span><span class="count">0</span></button>
+        </div>
+      </article>
 
-        <article class="blog-post" data-post-id="home-lab">
-          <div class="post-emoji">🛠️</div>
-          <h2 class="post-title">Building My Home Lab: A Story of Ambition vs. Reality</h2>
-          <div class="post-meta">
-            <span class="post-date">📅 October 5, 2025</span>
-            <span class="post-read-time">☕ 30 sec read</span>
-          </div>
-          <p class="post-excerpt">
-            Phase 1: "I'm going to build an amazing home lab with Kubernetes, multiple VMs,
-            and a fully automated CI/CD pipeline!"
-            <br><br>
-            Phase 2: *stares at pile of Raspberry Pis gathering dust*
-            <br><br>
-            Phase 3: "Okay, maybe I'll just set up Pi-hole first..."
-          </p>
-          <div class="post-interactions">
-            <button class="interaction-btn" data-post-id="home-lab" data-type="heart">
-              <span class="interaction-icon">❤️</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="home-lab" data-type="thumbsup">
-              <span class="interaction-icon">👍</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="home-lab" data-type="laugh">
-              <span class="interaction-icon">😂</span>
-              <span class="interaction-count">0</span>
-            </button>
-          </div>
-          <div class="post-tags">
-            <span class="tag">#HomeLab</span>
-            <span class="tag">#Projects</span>
-            <span class="tag">#RaspberryPi</span>
-          </div>
-        </article>
+      <article class="card post reveal" id="5-things">
+        <div class="meta"><time datetime="2025-09-20">September 20, 2025</time><span>30 sec read</span></div>
+        <h2>5 Things I Wish Someone Told Me When I Started in IT</h2>
+        <ol>
+          <li>Soft skills matter more than you think.</li>
+          <li>Documentation is your best friend (and worst enemy).</li>
+          <li>It's okay to say "I don't know, but I'll find out."</li>
+          <li>Take breaks. Your brain needs buffer time.</li>
+          <li>Help desk experience is invaluable, even when it doesn't feel like it.</li>
+        </ol>
+        <ul class="chips"><li class="chip">#CareerAdvice</li><li class="chip">#ITTips</li><li class="chip">#Lessons</li></ul>
+        <div class="reactions" aria-label="Reactions">
+          <button class="reaction" type="button" data-post="5-things" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="5-things" data-type="thumbsup" aria-pressed="false" aria-label="Like"><span class="emoji" aria-hidden="true">👍</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="5-things" data-type="clap" aria-pressed="false" aria-label="Applause"><span class="emoji" aria-hidden="true">👏</span><span class="count">0</span></button>
+        </div>
+      </article>
 
-        <article class="blog-post" data-post-id="5-things">
-          <div class="post-emoji">💡</div>
-          <h2 class="post-title">5 Things I Wish Someone Told Me When I Started in IT</h2>
-          <div class="post-meta">
-            <span class="post-date">📅 September 20, 2025</span>
-            <span class="post-read-time">☕ 30 sec read</span>
-          </div>
-          <p class="post-excerpt">
-            1. Soft skills matter more than you think<br>
-            2. Documentation is your best friend (and worst enemy)<br>
-            3. It's okay to say "I don't know, but I'll find out"<br>
-            4. Take breaks. Your brain needs buffer time<br>
-            5. The help desk experience is invaluable, even when it doesn't feel like it
-          </p>
-          <div class="post-interactions">
-            <button class="interaction-btn" data-post-id="5-things" data-type="heart">
-              <span class="interaction-icon">❤️</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="5-things" data-type="thumbsup">
-              <span class="interaction-icon">👍</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="5-things" data-type="clap">
-              <span class="interaction-icon">👏</span>
-              <span class="interaction-count">0</span>
-            </button>
-          </div>
-          <div class="post-tags">
-            <span class="tag">#CareerAdvice</span>
-            <span class="tag">#ITTips</span>
-            <span class="tag">#Lessons</span>
-          </div>
-        </article>
+      <article class="card post reveal" id="gaming-it">
+        <div class="meta"><time datetime="2025-08-15">August 15, 2025</time><span>30 sec read</span></div>
+        <h2>How Gaming Made Me a Better IT Professional</h2>
+        <p>Hear me out: years of troubleshooting why games wouldn't run on my PC taught me more about hardware, drivers, and system optimization than any formal training. When a user says "it's not working," I channel my 12-year-old self trying to run Crysis on a potato.</p>
+        <ul class="chips"><li class="chip">#Gaming</li><li class="chip">#Skills</li><li class="chip">#Troubleshooting</li></ul>
+        <div class="reactions" aria-label="Reactions">
+          <button class="reaction" type="button" data-post="gaming-it" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="gaming-it" data-type="fire" aria-pressed="false" aria-label="Fire"><span class="emoji" aria-hidden="true">🔥</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="gaming-it" data-type="laugh" aria-pressed="false" aria-label="Funny"><span class="emoji" aria-hidden="true">😂</span><span class="count">0</span></button>
+        </div>
+      </article>
 
-        <article class="blog-post" data-post-id="gaming-it">
-          <div class="post-emoji">🎮</div>
-          <h2 class="post-title">How Gaming Made Me a Better IT Professional</h2>
-          <div class="post-meta">
-            <span class="post-date">📅 August 15, 2025</span>
-            <span class="post-read-time">☕ 30 sec read</span>
-          </div>
-          <p class="post-excerpt">
-            Hear me out: years of troubleshooting why games wouldn't run on my PC
-            taught me more about hardware, drivers, and system optimization than
-            any formal training. When a user says "it's not working," I channel
-            my 12-year-old self trying to run Crysis on a potato.
-          </p>
-          <div class="post-interactions">
-            <button class="interaction-btn" data-post-id="gaming-it" data-type="heart">
-              <span class="interaction-icon">❤️</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="gaming-it" data-type="fire">
-              <span class="interaction-icon">🔥</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="gaming-it" data-type="laugh">
-              <span class="interaction-icon">😂</span>
-              <span class="interaction-count">0</span>
-            </button>
-          </div>
-          <div class="post-tags">
-            <span class="tag">#Gaming</span>
-            <span class="tag">#Skills</span>
-            <span class="tag">#Troubleshooting</span>
-          </div>
-        </article>
-
-        <article class="blog-post" data-post-id="why-blog">
-          <div class="post-emoji">🌟</div>
-          <h2 class="post-title">Why I Started This Blog (Finally)</h2>
-          <div class="post-meta">
-            <span class="post-date">📅 July 1, 2025</span>
-            <span class="post-read-time">☕ 45 sec read</span>
-          </div>
-          <p class="post-excerpt">
-            Every IT person has stories. The absurd tickets. The miraculous fixes.
-            The times we pretended we knew what we were doing (spoiler: we often don't).
-            This blog is my attempt to document the journey, share some laughs,
-            and maybe help someone else who's just starting out.
-          </p>
-          <p>
-            Welcome to my corner of the internet. Grab some coffee, and let's talk tech. ☕
-          </p>
-          <div class="post-interactions">
-            <button class="interaction-btn" data-post-id="why-blog" data-type="heart">
-              <span class="interaction-icon">❤️</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="why-blog" data-type="thumbsup">
-              <span class="interaction-icon">👍</span>
-              <span class="interaction-count">0</span>
-            </button>
-            <button class="interaction-btn" data-post-id="why-blog" data-type="clap">
-              <span class="interaction-icon">👏</span>
-              <span class="interaction-count">0</span>
-            </button>
-          </div>
-          <div class="post-tags">
-            <span class="tag">#Welcome</span>
-            <span class="tag">#Introduction</span>
-            <span class="tag">#FirstPost</span>
-          </div>
-        </article>
-
+      <article class="card post reveal" id="why-blog">
+        <div class="meta"><time datetime="2025-07-01">July 1, 2025</time><span>45 sec read</span></div>
+        <h2>Why I Started This Blog (Finally)</h2>
+        <p>Every IT person has stories. The absurd tickets. The miraculous fixes. The times we pretended we knew what we were doing (spoiler: we often don't). This blog is my attempt to document the journey, share some laughs, and maybe help someone else who's just starting out.</p>
+        <p>Welcome to my corner of the internet. Grab some coffee, and let's talk tech. ☕</p>
+        <ul class="chips"><li class="chip">#Welcome</li><li class="chip">#Introduction</li><li class="chip">#FirstPost</li></ul>
+        <div class="reactions" aria-label="Reactions">
+          <button class="reaction" type="button" data-post="why-blog" data-type="heart" aria-pressed="false" aria-label="Love"><span class="emoji" aria-hidden="true">❤️</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="why-blog" data-type="thumbsup" aria-pressed="false" aria-label="Like"><span class="emoji" aria-hidden="true">👍</span><span class="count">0</span></button>
+          <button class="reaction" type="button" data-post="why-blog" data-type="clap" aria-pressed="false" aria-label="Applause"><span class="emoji" aria-hidden="true">👏</span><span class="count">0</span></button>
+        </div>
+      </article>
       </div>
 
-      <!-- Reach Out Section -->
-      <section class="newsletter-section">
-        <div class="newsletter-content">
-          <h3>💬 Enjoying the Stories?</h3>
-          <p>Got feedback, questions, or just want to say hi? I'd love to hear from you!</p>
-          <div class="reachout-buttons">
-            <a href="mailto:jpwesley530@gmail.com" class="reachout-btn primary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              Send Feedback
+      <section class="section">
+        <div class="cta reveal">
+          <span class="eyebrow">Say hi</span>
+          <h2>Enjoying the stories?</h2>
+          <p>Got feedback, a question, or your own "it was unplugged" story? I'd love to hear it.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="mailto:jpwesley530@gmail.com?subject=Hi%20from%20your%20blog">
+              <svg aria-hidden="true"><use href="/img/icons.svg#mail"/></svg>Send feedback
             </a>
-            <a href="https://www.linkedin.com/in/sley530/" target="_blank" rel="noreferrer" class="reachout-btn secondary">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              Let's Connect
+            <a class="btn" href="https://www.linkedin.com/in/sley530/" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="/img/icons.svg#linkedin"/></svg>Let's connect
             </a>
           </div>
         </div>
       </section>
+    </div>
+  </main>
 
-    </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Made with ☕ and occasional frustration · © <span data-year>2026</span> Paul-Wesley Jeanty</p>
+      <p class="footer-meta"><span class="live-dot" aria-hidden="true"></span>All stories are (mostly) true</p>
+    </div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="blog-footer">
-      <p>Made with ☕ and occasional frustration by Wesley</p>
-      <p>© 2026 Paul-Wesley Jeanty. All stories are (mostly) true.</p>
-    </footer>
-
-    <script src="./js/counters.js?v=2"></script>
-  </body>
+  <script src="/js/app.js?v=3" defer></script>
+</body>
 </html>
