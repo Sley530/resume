@@ -57,3 +57,11 @@ a { color: inherit !important; text-decoration: none !important; }
 aside .doc-section { break-inside: avoid; }
 .doc-section > h2 { break-after: avoid; }
 .cert-list .detail small { font-size: 7.5pt; }
+
+/* Tighter rhythm so the resume stays at two pages */
+@page { margin: 0.42in 0.5in; }
+html, body { line-height: 1.38; }
+.doc-section { padding-top: 9pt; }
+.job { padding-bottom: 5pt; margin-bottom: 5pt; }
+.job li { margin-bottom: 1pt; }
+.skill-group { margin-bottom: 4pt; }
